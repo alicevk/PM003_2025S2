@@ -1,0 +1,20 @@
+\begin{tikzpicture}[thick, >=stealth]
+    % axis
+    \draw[<->] (-3,0)--(3,0);
+    \draw[<->] (0,-3)--(0,3);
+
+    % bola 1-norma
+    \draw[red] (0,2) -- (2,0) -- (0,-2) -- (-2,0) -- cycle;
+    
+    % bola 2-norma
+    \draw[blue] (0,0) circle (2);
+    
+    % bola infinito-norma
+    \draw[teal] (-2,2) -- (2,2) -- (2,-2) -- (-2,-2) -- cycle;
+    
+    \node[red, anchor=west] at (3.2,.7) {$\|x\|_1<\varepsilon$};
+    \node[blue, anchor=west] at (3.2,0) {$\|x\|_2<\varepsilon$};
+    \node[teal, anchor=west] at (3.2,-.7) {$\|x\|_\infty<\varepsilon$};
+
+
+\end{tikzpicture}

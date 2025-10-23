@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+
+    \draw [fill=black!30] (0,0) rectangle node (A) [midway] {$A$} (5,4);
+    \draw [fill=black!20] (6,0) rectangle node (x) [midway] {$x$} (7,4);
+    \node at (8,2) {=};
+    \draw [fill=black!35] (9,-0.5) rectangle node (y) [midway] {$y$} (10,4.5);
+    \node [below of=A, below=1cm] {$m\times n$};
+    \node [below of=x, below=1cm] {$n\times 1$};
+    \node [below of=y, below=1.5cm] {$m\times 1$};
+    
+\end{tikzpicture}

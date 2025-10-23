@@ -1,0 +1,13 @@
+\begin{tikzpicture}[thick, >=stealth]
+
+\draw [ultra thick, ->] (0,0) -- (2,3) coordinate (x) node [above left] {$x$};
+
+\draw [ultra thick, ->] (0,0) -- (4.5,0) coordinate (y) node [below right] {$y$};
+
+\draw [thin, dashed, gray] (x) -- (6.5,3) coordinate (z) node [above, black] {$z=x+y$} -- (y);
+ 
+\draw [ultra thick, ->] (0,0) -- (z);
+
+\filldraw (0,0) circle (2pt) node [below left] {$(0,0)$};
+    
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[thick, >=stealth]
+
+\begin{axis}[
+    axis line style=thick,
+    axis x line=bottom,
+    axis y line=left,
+    xtick=\empty,
+    ytick=\empty,
+    xlabel={$\R$},
+    ylabel={$\R$},
+    xmin=-3,xmax=3,
+    ymin=-3,ymax=3,
+    xlabel style={
+        at={(ticklabel* cs:1)},
+        anchor=north east,
+        xshift=5pt
+    },
+    ylabel style={
+        at={(ticklabel* cs:1)},
+        rotate=-90,
+        anchor=north east,
+        yshift=5pt
+    },
+    width=5.5cm
+]
+
+\coordinate (x) at (-1.5,-1);
+\coordinate (y) at (2,1.5);
+
+\draw [|-|] ($(x)!5mm!90:(y)$) -- node [sloped, below] {$d(x,y)$} ($(y)!5mm!-90:(x)$);
+
+\filldraw (x) circle (2pt) node [below right] {$x$};
+\filldraw (y) circle (2pt) node [below right] {$y$};
+
+\draw [thin, dashed, gray] (-1.5,-3) -- (x) -- (-3,-1);
+\draw [thin, dashed, gray] (2,-3) -- (y) -- (-3,1.5);
+
+\end{axis}
+    
+\end{tikzpicture}

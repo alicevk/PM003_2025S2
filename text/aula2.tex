@@ -1,0 +1,132 @@
+\aula{16/07/2025}
+
+\topico{Leis de De Morgan para conjuntos e aplicações}
+
+\begin{fofobox}{``O que significa dizer que $f:\R^n\to\R^m,\quad x\mapsto y$?''} 
+    Uma função $f$ de domínio $\R^n$ e imagem $\R^m$ mapeia qualquer ponto $x\in\R^n$ em outro $f(x)=y\in\R^m$. Representação na Figura \ref{fig:aplic}.\\
+
+    \centering{
+        \input{tikz/aplicR.tikz}
+        \captionof{figure}{Ilustração de uma aplicação $f:\mathbb R^n\to\mathbb R^m$.}
+        \label{fig:aplic}
+    }
+\end{fofobox}
+
+\begin{fofobox}{Sobre as leis de De Morgan}
+    As leis de De Morgan para conjuntos são dadas, para todos os conjuntos $A_1,A_2$:
+    \begin{enumerate}
+        \item $(A_1\cup A_2)^{\complement}=A_1^\complement\cap A_2^\complement$
+
+        \item $(A_1\cap A_2)^\complement=A_1^\complement\cup A_2^\complement$
+    \end{enumerate}
+
+    Onde $A^\complement$ representa o complemento do conjunto $A$ (seja $A\subset X$, temos $A^\complement=X\setminus A$).
+\end{fofobox}
+
+\begin{teo}
+Para aplicações, temos:
+\begin{enumerate}
+    \item $f(A_1\cup A_2)=f(A_1)\cup f(A_2)$ \label{it:morgan1}
+    \item $f(A_1\cap A_2)\subseteq f(A_1)\cap f(A_2)$ \label{it:morgan2}
+    \item $f^{-1}(B_1\cup B_2)=f^{-1}(B_1)\cup f^{-1}(B_2)$ \label{it:morgan3}
+    \item $f^{-1}(B_1\cap B_2)=f^{-1}(B_1)\cap f^{-1}(B_2)$ \label{it:morgan4}
+\end{enumerate}
+
+\
+
+$f(\emptyset)=0,\quad f^{-1}(\emptyset)=\emptyset$
+\end{teo}
+\begin{dem}
+    Demonstremos cada lei descrita acima.
+
+    \textbf{(\ref{it:morgan1})}
+
+    ($\subseteq$)
+
+    Seja $y\in f(A_1\cup A_2)$. Então, $\exists\,x\in A_1\cup A_2$ tal que $f(x)=y$. Ou seja:
+    $$x\in A_1\text{ ou }x\in A_2\text{, com }f(x)=y$$
+    $$\therefore y\in f(A_1)\cup f(A_2)$$
+
+    ($\supseteq$)
+
+    A volta é imediata.
+
+    \textbf{(\ref{it:morgan2})}
+
+    ($\nsupseteq$)
+
+    Suponha $A_1$ e $A_2$ disjuntos com imagens não disjuntas, ou seja:
+    $$A_1\cap A_2=\emptyset\text{ com }f(A_1)\cap f(A_2)\neq\emptyset$$
+
+    ($\subseteq$)
+
+    $$y\in f(A_1\cap A_2)\implies y=f(x),\quad x\in A_1\text{ e }x\in A_2\implies y\in f(A_1)\text{ e }y\in f(A_2)$$
+    $$\therefore y\in f(A_1)\cap f(A_2)$$
+
+    \textbf{(\ref{it:morgan3})}
+
+    ($\subseteq$)
+
+    $$\left\{\begin{array}{l}
+    x\in f^{-1}(B_1\cup B_2)\\
+    f(x)=y,\quad y\in B_1\cup B_2
+    \end{array}\right.\implies f(x)\in B_1\text{ ou }f(x)\in B_2$$
+    $$\implies x\in f^{-1}(B_1)\text{ ou }x\in f^{-1}(B_2)$$
+    $$\therefore x\in f^{-1}(B_1)\cup f^{-1}(B_2)$$
+
+    ($\supseteq$)
+
+    A volta é imediata.
+
+    \textbf{(\ref{it:morgan4})}
+
+    ($\subseteq$)
+
+    $$x\in f^{-1}(B_1\cap B_2)\implies f(x)\in(B_1\cap B_2)$$
+    $$\implies f(x)\in B_1\text{ e }f(x)\in B_2\implies x\in f^{-1}(B_1)\text{ e }x\in f^{-1}(B_2)$$
+    $$\therefore x\in f^{-1}(B_1)\cap f^{-1}(B_2)$$
+
+    ($\supseteq$)
+
+    A volta é imediata.
+\end{dem}
+
+\topico{Classificação de conjuntos}
+
+\begin{defi}
+\textbf{(Conjunto limitado)}
+Um conjunto $A\subset\R^n$ é limitado se $\exists\,M$ tal que $\|x\|\leq M\quad\forall\,x\in A$, ou seja, se $\exists\,M$ tal que $A\subseteq\bolaf{O}{M}$ bola fechada. Uma visualização pode ser encontrada na Figura \ref{fig:limitados}.
+
+\begin{figure}[hbt]
+    \centering
+    \input{tikz/limitados.tikz}
+    \caption{Representação de conjuntos limitados $A$ e $B$ e as bolas fechadas $\bolaf{O}{M}$ e $\bolaf{O}{Q}$ que os contêm, respectivamente.}
+    \label{fig:limitados}
+\end{figure}
+
+\end{defi}
+
+\begin{fofobox}{Sobre bolas e normas}
+    Para definir e melhor visualizar bolas, podemos defini-las por diferentes normas. Tome a bola aberta $\bola{0}{\varepsilon}=\{x\in\R^2:\|x\|<\varepsilon\}$, por exemplo.
+
+    Em $\R^2$, considere as seguintes normas:
+    \begin{enumerate}
+        \item $\|x\|_1=|x_1|+|x_2|$
+        \item $\|x\|_2=\sqrt{x_1^2+x_2^2}$
+        \item $\|x\|_\infty=\max\{(x_1),(x_2)\}$
+    \end{enumerate}
+
+    A representação gráfica das bolas abertas de raio $\varepsilon$ centradas na origem, para cada norma, pode ser vista na Figura \ref{fig:bolas}.
+
+    \begin{center}        
+        \input{tikz/bolas.tikz}
+        \captionof{figure}{Visualização de $\bola{x}{\varepsilon}$ para cada norma, dados $x\in\R$ e $\varepsilon>0$.}
+        \label{fig:bolas}
+    \end{center}
+    
+\end{fofobox}
+
+\begin{defi}
+\textbf{(Conjunto convexo)}
+Um conjunto $A\subset\R^n$ é dito convexo se, $\forall\,x,y\in A$ temos $[x,y]\subseteq A$.
+\end{defi}

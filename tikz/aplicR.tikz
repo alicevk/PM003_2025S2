@@ -1,0 +1,57 @@
+\begin{tikzpicture}[thick, >=stealth, scale=0.8]
+
+    % R^n box
+    \draw (2.8,-2.8) rectangle (-2.8,2.8) node[above right,font=\large] {$\R^n$};
+    
+    % A_1
+    \draw[color=teal, fill=teal!30, very thick](-1.5,1.7) circle (.5) node[left, anchor=south east] {$A_1\,\,\,\,$};
+
+    % A_2
+    \draw[color=orange, fill=orange!30, very thick](-1.5,0) circle (.5) node[left, anchor=south east] {$A_2\,\,\,\,$};
+
+    % x
+    \fill (1.5,1.6) circle(2pt) node(x)[above]{$x$};
+
+    % A
+    \draw[color=red, very thick](1.5,0.4) circle (.7) node(A) {$A$};
+
+    % f^-1(B)
+    \draw[color=blue, very thick](1.3,-1.6) circle (1) node(fB) {$f^{-1}(B)$};
+
+    \begin{scope}[xshift=9cm]
+        % R^m box
+        \draw (-2.8,-2.8) rectangle (2.8,2.8) node[above left,font=\large] {$\R^m$};
+
+        % B_1
+        \draw[color=teal, fill=teal!30, very thick](1.5,1.7) circle (.5) node[right, anchor=south west] {$\,\,\,\, B_1$};
+    
+        % B_2
+        \draw[color=orange, fill=orange!30, very thick](1.5,0) circle (.5) node[right, anchor=south west] {$\,\,\,\, B_2$};
+    
+        % y
+        \fill (-1.5,1.6) circle(2pt) node(y)[above]{$y$};
+    
+        % f(A)
+        \draw[color=red, very thick](-1.5,0.4) circle (.7) node(fA) {$f(A)$};
+    
+        % B
+        \draw[color=blue, very thick](-1.3,-1.6) circle (1) node(B) {$B$};
+        
+    \end{scope}
+
+    \begin{scope}[xshift=4.5cm]
+        % f arrow
+        \draw[->] (-1.8,3.1) to [out=35,in=145] node[midway,above, align=center] {$f:\R^n\to\R^m$\\$\quad x\mapsto y$} (1.8,3.1);
+
+        % x arrow
+        \draw[->] ($(x)+(.2,-.25)$) to [out=15,in=165] ($(y)-(.2,.25)$);
+
+        % A arrow
+        \draw[->] ($(A)+(.9,0)$) to [out=15,in=165] ($(fA)-(.9,0)$);
+    
+        % f^-1(B) arrow
+        \draw[->] ($(fB)+(1.2,0)$) to [out=15,in=165] ($(B)-(1.2,0)$);
+        
+    \end{scope}
+
+\end{tikzpicture}

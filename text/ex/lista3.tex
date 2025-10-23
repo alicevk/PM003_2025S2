@@ -1,0 +1,202 @@
+\newpage
+\topico{Lista 3}
+\label{ap:lista3}
+
+% EXTRA:
+% Considere f uma função definida no Rn.
+    % (1) Encontre o gradiente de f(x) = \| A x \|_2^2, onde A é matriz m x n.
+    % (2) Repita o exercício anterior considerando f(x) = \| A x \|_2
+    % (3) Encontre o gradiente de f(x) = \|A x - b \|_2^2, A matriz m x n, b in Rm
+    % (4) Encontre o gradiente de f(x) = ln ( exp(x_1) + exp(x_2) + ... + exp(x_n) )
+    % (5) Encontre o gradiente de f(x) = < x , x > 
+    % (6) Encontre o gradiente de f(x) = < x, Q x >, com Q matriz n x n. 
+    % (7) Encontre o gradiente de f(x) = log (1 + exp(<a,x>) )
+    % (8) Encontre o gradiente de f(x) = \|x\|_p^p, com p > 1 (norma p)
+    % (9) Encontre o gradiente de f(x) = - \sum_{i=1}^m log (b_i - < a_i, x > ),  com a_i in Rn, e b_i in R
+    
+\begin{exercicio}{1 (EXTRA)}
+    Seja $f(x)=\|Ax\|_2^2$, onde $A$ é uma matriz de tamanho $m\times n$, uma função definida no espaço $\R^n$. Encontremos o seu gradiente:
+
+    \begin{align*}
+    f(x) &= \|Ax\|_2^2\\
+    &= (Ax)^T (Ax) \quad \text{(pois } \|v\|_2^2 = v^T v \text{)}\\
+    &= \sum_{i=1}^m (Ax)i^2\\
+    &= \sum_{i=1}^m \left( \sum_{j=1}^n a_{ij} x_j \right)^2
+    \end{align*}
+
+    Derivando, temos para todo $k=1,\dots,n$:
+    \begin{align*}
+    \frac{\partial f}{\partial x_k} &= \sum_{i=1}^m 2 \left( \sum_{j=1}^n a_{ij} x_j \right) a_{ik} \\
+    &= 2 \sum_{i=1}^m (Ax)i a_{ik} \\
+    &= 2 \left[ A^T (Ax) \right]_k
+    \end{align*}
+
+    Logo:
+    $$\boxed{\nabla f(x)=2A^TAx}$$
+\end{exercicio}
+
+
+\begin{exercicio}{2 (EXTRA)}
+    Consideremos agora a função $f(x)=\|Ax\|_2$ e encontremos o seu gradiente:
+
+    \begin{align*}
+    f(x) &= \|Ax\|_2 \\
+    &= \sqrt{(Ax)^T (Ax)} \\
+    &= \sqrt{x^T A^T A x}
+    \end{align*}
+
+    Seja $g(x)=x^TA^TAx=\|Ax\|_2^2$, tal que $f(x)=\sqrt{g(x)}$. Pela regra da cadeia, temos, para todo $k=1,\dots,n$:
+    $$\frac{\partial f}{\partial x_k}=\frac{1}{2\sqrt{g(x)}}\cdot\frac{\partial g}{\partial x_k}$$
+
+    Do exercício anterior, sabemos:
+    $$\nabla f(x)=2A^TAx$$
+
+    Portanto:
+    $$\frac{\partial f}{\partial x_k}=\frac{1}{2\|ax\|_2}\cdot2[A^TAx]_k=\frac{[A^TAx]_k}{\|Ax\|_2}$$
+
+    Logo:
+    $$\boxed{\nabla f(x)=\frac{A^TAx}{\|Ax\|_2}}$$
+    e o gradiente não está definido para $Ax=0$.
+\end{exercicio}
+
+
+\begin{exercicio}{3 (EXTRA)}
+    Encontremos o gradiente de $f(x)=\|Ax-b\|_2^2$, sendo $A$ uma matriz $m\times n$ e $b\in\R^m$:
+
+    Seja $r(x)=Ax-b$. Então, $f(X)=\|r(x)\|_2^2=\sum_{i=1}^mr_i(x)^2$. Assim, derivamos para todo $k$:
+    \begin{align*}
+    \frac{\partial f}{\partial x_k}&=\sum_{i=1}^m2r_i(x)\frac{\partial r_i}{\partial x_k}\\
+    &=2\sum_{i=1}^m(Ax-b)_ia_{ik}\\
+    &=2[A^T(Ax-b)]_k
+    \end{align*}
+
+    Finalmente:
+    $$\boxed{\nabla f(x)=2A^T(Ax-b)}$$
+\end{exercicio}
+
+
+\begin{exercicio}{4 (EXTRA)}
+    Encontremos o gradiente da função LSE $f(x)=\ln(\exp(x_1)+\exp(x_2)+\dots+\exp(x_n))$:
+
+    Seja $S=\sum_{j=1}^n\exp(x_j)$. Então:
+    $$f(x)=\ln S$$
+
+    Calculando a derivada parcial em relação a $x_k$:
+    $$\frac{\partial f}{\partial x_k}=\frac{1}{S}\cdot\frac{\partial S}{\partial x_k}=\frac{1}{S}\cdot\exp(x_k)$$
+
+    Portanto:
+    \begin{align*}
+        \nabla f(x)&=\left(\begin{array}{c}\sfrac{\exp(x_1)}{S}\\\sfrac{\exp(x_2)}{S}\\\vdots\\\sfrac{\exp(x_n)}{S}\end{array}\right)\\
+        &=\frac{1}{S}\left(\begin{array}{c}\exp(x_1)\\\vdots\\\exp(x_n)\end{array}\right)
+    \end{align*}
+    $$\boxed{\nabla f(x)=\frac{1}{\sum_{j=1}^n\exp(x_j)}\left(\begin{array}{c}\exp(x_1)\\\vdots\\\exp(x_n)
+    \end{array}\right)}$$
+    
+\end{exercicio}
+
+
+\begin{exercicio}{5 (EXTRA)}
+    Encontremos o gradiente da função $f(x)=\prodint{x}{x}$:
+
+    \begin{align*}
+    f(x) &= \prodint{x}{x} \\
+    &= x^T x \\
+    &= x_1^2 + x_2^2 + \dots + x_n^2
+    \end{align*}
+
+    Calculando a derivada parcial em relação a $x_k$:
+    $$\frac{\partial f}{\partial x_k}=2x_k$$
+
+    Portanto:
+    $$\boxed{\nabla f(x)=2x}$$
+    
+\end{exercicio}
+
+
+\begin{exercicio}{6 (EXTRA)}
+    Encontremos o gradiente da função $f(X)=\prodint{x}{Qx}$, sendo $Q$ uma matriz $n\times n$:
+
+    \begin{align*}
+    f(x) &= \prodint{x}{Qx} \\
+    &= x^T Q x \\
+    &= \sum_{i=1}^n \sum_{j=1}^n x_i q_{ij} x_j
+    \end{align*}
+
+    Calculando a derivada parcial em relação a $x_k$:
+    \begin{align*}    
+    \frac{\partial f}{\partial x_k}&=\frac{\partial}{\partial x_k}\left(\sum_{i=1}^n\sum_{j=1}^nx_iq_{ij}x_j\right)\\
+    &=\sum_{i=1}^nx_iq_{ik}+\sum_{j=1}^nq_{kj}x_j\\
+    &=[Q_x]_k+[Q^Tx]_k
+    \end{align*}
+
+    Logo:
+    $$\boxed{\nabla f(x)=(Q+Q^T)x}$$
+    
+\end{exercicio}
+
+
+\begin{exercicio}{7 (EXTRA)}
+    Encontremos o gradiente da função $f(x)=\log(1+\exp(\prodint{a}{x}))$:
+
+    Seja $z=\prodint{a}{x}=a^Tx$. Então:
+    $$f(x)=\log(1+\exp(z))$$
+
+    Pela regra da cadeia:
+    $$\frac{\partial f}{\partial x_k}=\frac{\partial f}{\partial z}\cdot\frac{\partial z}{\partial x_k}$$
+
+    Calculando cada derivada, temos:
+    $$
+    \frac{\partial f}{\partial z}=\frac{\exp(z)}{1+\exp(z)}\quad
+    \text{e}\quad
+    \frac{\partial z}{\partial x_k}=a_k
+    $$
+
+    Logo:
+    $$\boxed{\nabla f(x)=\frac{\exp(a^Tx)}{1+\exp(a^Tx)}\,a}$$
+
+\end{exercicio}
+
+
+\begin{exercicio}{8 (EXTRA)}
+    Encontremos o gradiente da função $f(x)=\|x\|_p^p$, para $p>1$:
+
+    \begin{align*}
+    f(x) &= \|x\|_p^p \\
+    &= \left(\left( \sum_{i=1}^n |x_i|^p \right)^{\sfrac{1}{p}}\right)^p\\
+    &=\sum_{i=1}^n|x_i|^p
+    \end{align*}
+
+    Calculando a derivada parcial em relação a $x_k$:
+    \begin{align*}
+        \frac{\partial f}{\partial x_k}&=\frac{\partial}{\partial x_k}(|x_k|^p)\\
+        &=p|x_k|^{p-1}\cdot\operatorname{sign}(x_k)\\
+        &=p|x_k|^{p-1}\cdot\frac{x_k}{|x_k|}\\
+        &=p|x_k|^{p-2}x_k
+    \end{align*}
+
+    Portanto:
+    $$\boxed{\nabla f(x)=p\left(\begin{array}{c}
+    |x_1|^{p-2}x_1\\\vdots\\|x_n|^{p-2}x_n
+    \end{array}\right)}$$
+    
+\end{exercicio}
+
+
+\begin{exercicio}{9 (EXTRA)}
+    Encontremos o gradiente da função $f(x) = - \sum_{i=1}^m log (b_i - < a_i, x > )$,  com $a_i\in Rn$, e $b_i\in R$:
+
+    Seja $g_i(x)=b_i-\prodint{a_i}{x}=b_i-a^Tx$. Então:
+    $$f(x)=-\sum_{i=1}^m\log(g_i(x))$$
+
+    Calculando a derivada parcial em relação a $x_k$, temos:
+    $$\frac{\partial f}{\partial x_k}=-\sum_{i=1}^m\frac{1}{g_i(x)}\cdot\frac{\partial g_i}{\partial x_k}$$
+
+    Temos ainda:
+    $$\frac{\partial g_i}{\partial x_k}=-a_{ik}$$
+
+    $$\implies\frac{\partial f}{\partial x_k}=-\sum_{i=1}^m\frac{1}{g_i(x)}\cdot(-a_{ik})=\sum_{i=1}^m\frac{a_{ik}}{b_i-a_i^Tx}$$
+
+    Logo:
+    $$\boxed{\nabla f(x)=\sum_{i=1}^m\frac{a_i}{b_i-a_i^Tx}}$$
+    
+\end{exercicio}

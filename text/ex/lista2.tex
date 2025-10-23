@@ -1,0 +1,192 @@
+\newpage
+\topico{Lista 2}
+\label{ap:lista2}
+
+% SPIVAK: 1-24, 25, 26, 27
+% EXTRAS:
+    % a) Mostre que o conjunto das matrizes inversíveis é um conjunto aberto.
+    % b) Mostre que o conjuntos dos polinomios de grau 2 cujo discriminante é não nulo, formam um conjunto aberto em R3.
+    % c) Para que serve um conjunto ser aberto (ou fechado), na vida prática? Dê exemplos.
+
+\begin{exercicio}{1-24 (SPIVAK)}
+    Seja $f:A\rightarrow\R^m$ e $a\in A$, tal que $f(x)=(f_1(x), f_2(x), \dots, f_m(x))$. Mostremos que $f$ é contínua em $a$ se, e somente se, cada $f_i$, com $i\in\{1,\dots,m\}$, também o for.
+
+    Consideremos, por hipótese, $f$ uma função contínua em $a$. Por definição, sabemos que isso ocorre se, e somente se:
+    $$\lim_{x\rightarrow a}f(x)=f(a)$$
+    Então, para qualquer $\varepsilon>0$, existe um $\delta$ tal que, se $\|x-a\|<\delta$, então $\|f(x)-f(a)\|<\varepsilon$.
+    
+    Sabemos que, para qualquer $x\in\R^m$,
+    $$\|x_i\|\leq\|x\|\quad\forall i\in\{1,\dots,m\}$$
+    Aplicando esta desigualdade ao termo $f(x)-f(a)$, temos, para qualquer $i$:
+    $$\|f_i(x)-f_i(a)\|\leq\|f(x)-f(a)\|$$
+
+    Dessa forma, fixando um $i$ qualquer:
+    $$\|x-a\|<\delta\implies\|f_i(x)-f_i(a)\|\leq\|f(x)-f(a)\|<\varepsilon$$
+    e, portanto, toda $f_i$ é, também, contínua em $a$.
+
+    Tomemos agora como hipótese que toda $f_i$ é contínua em $a$. Então, para um $\varepsilon'>0$ qualquer, que podemos definir $\varepsilon'=\frac{\varepsilon}{\sqrt{m}}$, existe $\delta_i>0$ tal que, se $\|x-a\|<\delta_i$, então $\|f_i(x)-f_i(a)\|<\varepsilon'$.
+    
+    Assumindo a norma usual Euclidiana, temos:
+    $$\|f(x)-f(a)\|=\sqrt{\sum_{i=1}^m(f_i(x)-f_i(a))^2}<\sqrt{\sum_{i=1}^m(\varepsilon')^2}=\sqrt{\sum_{i=1}^m\left(\frac{\varepsilon}{\sqrt{m}}\right)^2}=\sqrt{m\cdot\frac{\varepsilon^2}{m}}=\varepsilon,$$
+    ou seja, a função $f$ também é contínua em $a$.    
+\end{exercicio}
+
+
+\begin{exercicio}{1-25 (SPIVAK)}
+    Seja $T\in\mathcal{L}(\R^n,\R^m)$. Mostremos que $T$ é contínua em todo $a\in\R^n$ -- ou seja, que $\forall\varepsilon>0$, $\exists\delta>0$ tal que $\forall x\in\R^n$:
+    $$\|x-a\|<\delta\implies\|T(x)-T(a)\|<\varepsilon$$
+    ou, como $T$ é aplicação linear, podemos reescrever:
+    $$\|x-a\|<\delta\implies\|T(x-a)\|<\varepsilon$$
+
+    Fixemos um ponto $a\in\R^n$ qualquer e um $\varepsilon$ arbitrário.
+
+    \begin{fofobox}{Exercício 1-10 (SPIVAK) - Revisão}
+        Seja $T\in\mathcal{L}(\R^n\rightarrow\R^m)$. Mostremos que existe um número $M$ tal que $\|T(h)\|\leq M\|h\|$ para todo $h\in\R^n$.
+
+        Considere a representação matricial $A=(a_{ij})\in\R^{m\times n}$ de $T$, tal que $T(h)=Ah$ para todo $h$.
+
+        Então, para um vetor $h=(h_1,h_2,\dots,h_n)\in\R^n$ qualquer, sua imagem $T(h)$ é um vetor $y=(y_1,y_2,\dots,y_m)\in\R^m$, com cada componente $y_i$ dada por:
+        $$y_i=\sum_{j=1}^na_{ij}h_j=\langle a_i,h\rangle$$
+        onde $a_i$ é o $i$-ésimo vetor-linha de $A$.
+
+        Pela desigualdade de Cauchy-Schwarz, para cada $y_i$ temos:
+        $$|y_i|=|\langle a_i,h\rangle|\leq\|a_i\|\cdot\|h\|\implies|y_i|^2\leq\|a_i\|^2\|h\|^2$$
+        
+        Assumindo a norma usual Euclidiana $\|x\|=\sqrt{\sum_{i=1}^m(x_i)^2}$ para o espaço $\R^m$, portanto:
+        $$\|T(h)\|^2=\sum_{i=1}^m(y_i)^2\leq\sum_{i=1}^m(\|a_i\|^2\|h\|^2)=\left(\sum_{i=1}^m\|a_i\|^2\right)\|h\|^2$$
+
+        Definimos:
+        $$M^2=\sum_{i=1}^m\|a_i\|^2=\sum_{i=1}^m\sum_{j=1}^n(a_{ij})^2$$
+        e, finalmente:
+        $$\|T(h)\|^2\leq M^2\|h\|^2\implies\|T(h)\|\leq M\|h\|$$
+    \end{fofobox}
+    
+    Pelo Exercício 1-10, sabemos que deve existir um número $M$ tal que:
+    $$\|T(x-a)\|\leq M\|x-a\|<M\delta$$
+    
+    Assim, para o caso não trivial $M\neq0$, podemos escolher $\delta=\frac{\varepsilon}{M}$, de forma que:
+    $$\|x-a\|<\delta\implies\|T(x-a)\|<M\delta=M\frac{\varepsilon}{M}=\varepsilon$$
+    
+    Caso $M=0$, então todas as entradas de $T$ são iguais a $0$ e $\|T(x-a)\|=0<\varepsilon\quad\forall\varepsilon>0$.
+
+    Segue que $T:\R^n\rightarrow\R^m$ é contínua.
+\end{exercicio}
+
+
+\begin{exercicio}{1-26 (a) (SPIVAK)}
+    Seja $A=\{(x,y)\in\R^2:x>0\quad\text{e}\quad0<y<x^2\}$. Mostremos que toda reta $L$ que passa por $(0,0)$ contém um intervalo em torno de $(0,0)$ que pertence a $\R^2-A$. Para melhor entendimento, um esquema dessa situação pode ser encontrado na Figura \ref{fig:ex1-26a}.
+
+    \begin{figure}[hbt]
+    \centering
+    \input{tikz/ex1-26a.tikz}
+    \caption{Visualização do conjunto $A$, em cinza, e retas arbitrárias, em vermelho e azul, que cruzam a origem $(0,0)$.}
+    \label{fig:ex1-26a}
+    \end{figure}
+    
+    Caso $L$ seja completamente vertical ($x=0$), a condição $x>0$ de $A$ não é satisfeita. Da mesma forma, se $L$ for reta $y=mx$ com $m\leq0$, temos $y\leq0$ para qualquer ponto $(x,y)\in L$ com $x>0$, e a condição $0<y<x^2$ para pertencer a $A$ também não é satisfeita. Portanto, $L\cap A=\emptyset$ em ambos os casos, e, para qualquer $\delta>0$, a vizinhança $L\cap \bola{(0,0)}{\delta}$ está contida em $\R^2-A$.
+    
+    Alternativamente, se $L$ é uma reta $y=mx$ com $m>0$, um ponto $P=(x,mx)$ qualquer de $L$ pertence a $A$ se, e somente se: 
+    $$\left.\begin{array}{l}
+        x>0\\
+        0<mx<x^2
+    \end{array}\right\}\implies m<x$$
+
+    Logo, pontos suficientemente próximos da origem, digamos pertencentes a uma bola centrada em $(0,0)$ de raio $\delta<m$, não podem pertencer ao conjunto $A$. Considere, por exemplo, $\delta=m\sqrt{1+m^2}$, um ponto $P=(x,mx)\in\bola{(0,0)}{\delta}$ da reta $L$ e a norma usual Euclidiana:
+    $$\|P\|<\delta\implies\sqrt{x^2+(mx)^2}<\delta\implies|x|\sqrt{1+m^2}<m\sqrt{1+m^2}\implies|x|<m$$
+
+    É impossível que as condições $x>0$, $m<x$ e $|x|>m$ sejam todas satisfeitas ao mesmo tempo. Portanto, todo ponto em $L\cap\bola{(0,0)}{\delta}$ pertence a $\R^2-A$.
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-26 (b) (SPIVAK)} 
+    Seja $f:\R^2\to\R$ definida por:
+    $$f(x)=\left\{\begin{array}{l c}
+         0,&x\notin A\\
+         1,&x\in A
+    \end{array}\right.$$
+    
+    Para $h\in\R^2$, definimos $g_h:\R\to\R$ por $g_h(t)=f(th)$. Mostremos que cada $g_h$ é contínua em $0$, mas $f$ não é contínua em $(0,0)$.
+
+    \textbf{Continuidade de $g_h$ em $t=0$}
+
+    Seja $h\in\R^2$ um vetor diretor qualquer. A função $g_h(t)=f(th)$ descreve os valores de $f$ sobre a reta $L$ que passa pela origem na direção de $h$.
+
+    Do item (a), sabemos que para qualquer reta $L$, existe um intervalo em torno da origem contido em $\R^2-A$. Formalmente, existe $\delta>0$ tal que para todo $t\in(-\delta, \delta)$, o ponto $th$ pertence a $\R^2-A$.
+    Portanto, para $t\in(-\delta, \delta)$, temos $g_h(t) = f(th) = 0$.
+
+    Como a função $g_h$ é identicamente nula em uma vizinhança de $t=0$, seu limite na origem é 0:
+    $$\lim_{t\to 0}g_h(t)=0$$
+    O valor da função no ponto é $g_h(0)=f(0\cdot h)=f(0,0)=0$, pois $(0,0)\notin A$. Como $\lim_{t\to 0}g_h(t)=g_h(0)$, segue que $g_h$ é contínua em $t=0$ para qualquer $h\in\R^2$.
+
+    \vspace{1em} % Adiciona um pequeno espaço vertical
+
+    \textbf{Descontinuidade de $f$ em $(0,0)$}
+
+    Para mostrar que $f$ não é contínua em $(0,0)$, devemos mostrar que $\lim_{x\to(0,0)}f(x) \neq f(0,0)$. Já sabemos que $f(0,0)=0$.
+
+    Considere, no entanto, a trajetória parabólica $\gamma(t)=(t, t^2/2)$ para $t\to 0^+$. Para qualquer $t>0$, o ponto $\gamma(t)=(x,y)$ satisfaz as condições de $A$:
+    $$x=t>0 \quad\text{e}\quad 0 < y=t^2/2 < t^2=x^2$$
+    Assim, $f(\gamma(t))=1$ para todo $t>0$. O limite de $f$ ao longo desta trajetória é:
+    $$\lim_{t\to 0^+} f(\gamma(t)) = 1$$
+    Como encontramos uma trajetória para a origem ao longo da qual o limite da função é $1$, que é diferente de $f(0,0)=0$, concluímos que o limite $\lim_{x\to(0,0)}f(x)$ não existe, e portanto $f$ não é contínua em $(0,0)$.
+\end{exercicio}
+
+
+\begin{exercicio}{1-27 (SPIVAK)}
+    Mostremos que o conjunto $\{x\in\R^n:\|x-a\|<r\}$ é aberto, considerando a função $f:\R^n\to\R$ com $f(x)=\|x-a\|$.
+
+    Seja $B(a,r) = \{x\in\R^n : \|x-a\|<r\}$ a bola aberta de centro $a$ e raio $r$. Para provar que $B(a,r)$ é um conjunto aberto, utilizaremos a função sugerida, $f(x) = \|x-a\|$.
+
+    O conjunto $B(a,r)$ pode ser reescrito como o conjunto de todos os $x\in\R^n$ tais que $f(x) < r$. Este conjunto é precisamente a pré-imagem do intervalo aberto $(-\infty, r) \subset \R$ sob a função $f$:
+    $$B(a,r) = \{x\in\R^n : f(x) \in (-\infty, r)\} = f^{-1}((-\infty, r))$$
+    Um resultado fundamental da análise afirma que a pré-imagem de um conjunto aberto sob uma função contínua é um conjunto aberto. O intervalo $(-\infty, r)$ é um conjunto aberto em $\R$. Portanto, se mostrarmos que a função $f$ é contínua, a prova estará completa.
+
+    \vspace{1em} % Adiciona um pequeno espaço vertical
+
+    \textbf{Continuidade de $f(x)=\|x-a\|$}
+    
+    Para provar que $f$ é contínua em todo $\R^n$, devemos mostrar que para qualquer $y\in\R^n$ e qualquer $\varepsilon>0$, existe um $\delta>0$ tal que se $\|x-y\|<\delta$, então $|f(x)-f(y)|<\varepsilon$.
+
+    Pela desigualdade triangular reversa, para quaisquer vetores $u,v\in\R^n$, temos $|\|u\| - \|v\|| \leq \|u-v\|$. Sejam $u=x-a$ e $v=y-a$. Aplicando a desigualdade, obtemos:
+    $$|f(x)-f(y)| = |\|x-a\| - \|y-a\|| \leq \|(x-a)-(y-a)\| = \|x-y\|$$
+    A relação $|f(x)-f(y)| \leq \|x-y\|$ nos permite escolher $\delta$ de forma direta. Para um $\varepsilon>0$ qualquer, tomemos $\delta=\varepsilon$. Assim, se $\|x-y\|<\delta$, temos:
+    $$|f(x)-f(y)| \leq \|x-y\| < \delta = \varepsilon$$
+    Isso prova que $f$ é contínua em todo ponto $y\in\R^n$.
+
+    \vspace{1em}
+
+    Como $f$ é uma função contínua e $(-\infty, r)$ é um conjunto aberto, a pré-imagem $f^{-1}((-\infty, r)) = B(a,r)$ é também um conjunto aberto.
+
+\end{exercicio}
+
+
+\begin{exercicio}{(a) (EXTRA)}
+    Considere o conjunto das matrizes inversíveis. Mostremos que esse conjunto é aberto.
+
+    Seja $M_n(\R)$ o espaço de todas as matrizes $n\times n$ com entradas reais. Este espaço é topologicamente equivalente a $\R^{n^2}$, onde cada coordenada corresponde a uma entrada da matriz. O conjunto das matrizes inversíveis, denotado por $GL_n(\R)$, é o subconjunto de $M_n(\R)$ onde o determinante é não nulo.
+
+    Consideremos a função determinante, $\det: M_n(\R) \to \R$, que mapeia uma matriz $A$ ao seu determinante $\det(A)$. O conjunto das matrizes inversíveis pode ser escrito como:
+    $$GL_n(\R) = \{A \in M_n(\R) : \det(A) \neq 0\}$$
+    Este conjunto é a pré-imagem do conjunto $\R \setminus \{0\}$ sob a função determinante:
+    $$GL_n(\R) = \det^{-1}(\R \setminus \{0\})$$
+    A função determinante é uma função polinomial nas entradas da matriz. Por exemplo, para $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $\det(A) = ad-bc$. Funções polinomiais são contínuas em todo o seu domínio.
+
+    O conjunto $\R \setminus \{0\} = (-\infty, 0) \cup (0, \infty)$ é uma união de intervalos abertos, portanto, é um conjunto aberto em $\R$.
+
+    Como $\det$ é uma função contínua e $\R \setminus \{0\}$ é um conjunto aberto, a pré-imagem $GL_n(\R)$ é, por definição, um conjunto aberto.
+\end{exercicio}
+
+\begin{exercicio}{(b) (EXTRA)}
+    Mostremos que o conjunto dos polinômios de grau 2 cujo discriminante é não nulo forma um conjunto aberto em $\R^3$.
+
+    Um polinômio de grau 2 é da forma $p(x) = ax^2+bx+c$. Podemos identificar unicamente cada polinômio com um ponto $(a,b,c) \in \R^3$, onde $a\neq0$. A condição de o discriminante ser não nulo se aplica a qualquer tupla $(a,b,c)$.
+
+    Seja $S$ o conjunto em questão:
+    $$S = \{(a,b,c) \in \R^3 : b^2-4ac \neq 0\}$$
+    Considere a função discriminante $D:\R^3 \to \R$, definida por $D(a,b,c) = b^2-4ac$. Esta é uma função polinomial em $a,b$ e $c$, e portanto contínua em todo o $\R^3$.
+
+    O conjunto $S$ pode ser escrito como a pré-imagem do conjunto aberto $\R \setminus \{0\}$ sob a função $D$:
+    $$S = D^{-1}(\R \setminus \{0\})$$
+    Como $D$ é uma função contínua e $\R \setminus \{0\}$ é um conjunto aberto, segue que $S$ é um conjunto aberto em $\R^3$.
+\end{exercicio}

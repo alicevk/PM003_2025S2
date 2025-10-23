@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ultra thick, >=stealth]
+
+\filldraw (0,0) circle (2pt);
+
+\draw [->] (0,0) -- (2.4,1.8) coordinate (lx) node [above left] {$\lambda x$};
+
+\draw [->] (lx) -- (4,3) node [above left] {$x$};
+
+\draw [->] (0,0) -- (2.4,0) coordinate (ly) node [below right] {$(1-\lambda)y$};
+
+\draw [->] (ly) -- (6,0) node [below right] {$y$};
+
+\draw [->] (0,0) -- (4.8,1.8) coordinate (v) node [right] {$v$};
+
+\draw [thick, red] (6,0) -- (4,3);
+
+\draw [thin, dashed, gray] (lx) -- (v) -- (ly);
+
+    
+\end{tikzpicture}

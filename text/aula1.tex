@@ -1,0 +1,257 @@
+\aula{15/07/2025}
+
+\topico{Entendendo o espaço $\R^n$}
+
+\begin{fofobox}{Sobre propriedades especiais de $\R$}
+    Duas propriedades fundamentais do espaço real $\R$, considerando a métrica usual, são a completude e densidade.
+    \begin{itemize}
+    \item \textbf{Completude:} Por definição, um espaço é completo quando todas as sequências de Cauchy convergem para um limite pertencente ao espaço.
+    
+    Intuitivamente, isso significa que a reta real não tem \textit{buracos}; todo número inteiro, fracionário (racional) ou irracional possui uma localização exata em $\R$.
+
+    \item \textbf{Densidade:} Um espaço é denso quando entre quaisquer dois números distintos desse espaço, por mais próximos que estejam, sempre existe um outro número que também pertence ao mesmo.
+\end{itemize}
+\end{fofobox}
+
+\begin{fofobox}{``O que significa dizer que $x\in \R$?''}
+    Significa que existe uma bola $\bola{x}{\varepsilon}$ centrada em $x$ de raio $\varepsilon>0$ tal que a mesma contém um outro número real $y\in\R$, e também um racional $q=\nicefrac{n}{m}$, com $m, n$ inteiros.\\
+
+    \begin{center}        
+        \input{tikz/xinR.tikz}
+        \captionof{figure}{Visualização de $y\in\R$ e $q\in\Q$\\contidos na bola $\bola{x}{\varepsilon}$, dados $x\in\R$ e $\varepsilon>0$.}
+    \end{center}
+
+\end{fofobox}
+
+Podemos entender o espaço $\R^n$ como uma cópia da reta real $\R$, $n$ vezes:
+$$\R^n=\R\times\R\times\R\times\dots\times\R,$$
+ou seja, $\R^n$ é um espaço de $n$ dimensões, e todo elemento $x\in\R$ é uma $n$-upla de elementos. Assim, cada $x$ pode ser descrito:
+\begin{equation}
+\label{eq:xinRn}
+    x=(x_1,x_2,\dots,x_n),\quad x_j\in\R\,\forall j\in\N
+\end{equation}
+
+Geometricamente, podemos interpretar essa $n$-upla de duas formas: como um ponto localizado no espaço, ou como uma espécie de vetor que se origina em uma coordenada $(0,0,\dots,0)$ e termina nesse ponto, apresentando comprimento (magnitude, ou módulo), direção e sentido. Para efeitos de visualização, os casos em $\R^2$ e $\R^3$ podem ser observados na Figura \ref{fig:R2R3}.
+
+\begin{figure}[hbt]
+    \centering
+    \subfigure[Visualização de $x\in\R^2$.]{\input{tikz/R2.tikz}}
+    \hspace{1cm}
+    \subfigure[Visualização de $x\in\R^3$.]{\input{tikz/R3.tikz}}
+    \caption{Esquema ilustrativo dos espaços $\R^2$ e $\R^3$.}
+    \label{fig:R2R3}
+\end{figure}
+
+\topico{Operações em $\R^n$}
+
+Dados $x,y\in\R^n$ quaisquer, definimos a soma $z=x+y$ de forma:
+$$z=x+y=(x_1+y_1,x_2+y_2,\dots,x_n+y_n)$$
+Da mesma maneira, a subtração é definida:
+$$z=x-y=(x_1-y_1, x_2-u_2,\dots,x_n-y_n)$$
+A Figura \ref{fig:adicaoR2} ilustra a operação de adição em $\R^n$.
+
+\begin{figure}[hbt]
+    \centering
+    \input{tikz/adicaoR2.tikz}
+    \caption{Representação da operação de adição em $\R^2$.}
+    \label{fig:adicaoR2}
+\end{figure}
+
+As operações usuais de multiplicação e divisão entre dois elementos $x$ e $y$, no entanto, não estão bem definidas em $\R^n$ -- afinal não se pode garantir que sejam fechadas no corpo.
+
+\begin{fofobox}{Sobre multiplicação em $\R^n$}
+    Podemos definir operações de multiplicação bem comportadas em $\R^n$ para $n=1,2,4,8$ com estruturas algébricas específicas (usual, complexa, quatérnions -- não comutativa -- e octônions -- não associativa).
+
+    Para $n\neq1,2,4,8$, não existe uma multiplicação que torne $\R^n$ uma álgebra de divisão normada (ver Teorema de Hurwitz).
+\end{fofobox}
+
+\begin{defi}
+    \textbf{(Combinação convexa)}
+    Sejam $x,y\in\R^n$ e $\lambda\in[0,1]$. $v\in\R^n$ é dito \textit{combinação linear convexa} de $x$ e $y$ se:
+    $$v=\lambda x+(1-\lambda)y,$$
+    e pode ser descrito como o intervalo entre $x$ e $y$. Representação na Figura \ref{fig:combLinConv}.
+
+    \begin{figure}[hbt]
+        \centering
+        \input{tikz/combLinConv.tikz}
+        \caption{Esquemático de $v=\lambda x+(1-\lambda)y$ combinação linear convexa entre $x$ e $y$. O segmento de reta em vermelho representa a união das combinações $v$ para qualquer $\lambda\in[0,1]$.}
+        \label{fig:combLinConv}
+    \end{figure}
+\end{defi}
+
+\begin{defi}
+    \textbf{(Norma Euclidiana)}
+    A norma Euclidiana, ou $L_2$, de um elemento $x\in\R^n$, denotada por $\|x\|_2$, é dada:
+    $$\|x\|_2=\sqrt{\sum_{j=1}^nx_j^2}$$
+
+    Temos, ainda, que toda norma satisfaz as seguintes propriedades:
+    \begin{enumerate}
+        \item $\|x\|\geq0$ \label{it:norma1}
+        \item $\|x\|=0\iff x=0$ \label{it:norma2}
+        \item $\displaystyle{\left\|\sum_{j=0}^nx_jy_j\right\|}\leq\|x\|\cdot\|y\|$ \label{it:norma3}
+        \item $\|x+y\|\leq\|x\|+\|y\|$ \label{it:norma4}
+    \end{enumerate}
+\end{defi}
+\begin{dem}
+    Mostremos que a norma Euclidiana definida é, de fato, uma norma, e portanto cumpre as propriedades acima.
+    
+    \textbf{(\ref{it:norma1})}
+    
+    $$\|x\|_2=\sqrt{\sum_{j=1}^nx_j^2}=\sum_{j=1}^n\sqrt{x_j^2}$$
+    Como todo $x_j\in\R$, então, necessariamente, temos, $\forall j\in\N$:
+    $$x_j^2\geq0\implies\sqrt{x_j^2}\geq0\implies\sum_{j=1}^n\sqrt{x_j^2}\geq0$$
+    $$\therefore\|x\|_2\geq0$$
+
+    \textbf{(\ref{it:norma2})}
+    
+    ($\implies$)
+
+    Tomemos, por hipótese, que $\|x\|_2=0$. Então:
+    $$\sqrt{\sum_{j=1}^nx_j^2}=0\implies x_j^2=0\quad\forall j\in\N\implies x_j=0\quad\forall j\in\N$$
+    $$\therefore x=0$$
+
+    ($\impliedby$)
+
+    Considere agora que $x=0$. Então:
+    $$x_j=0\quad\forall j\in\N\implies x_j^2=0\quad\forall j\in\N\implies\sqrt{\sum_{j=1}^nx_j^2}=0$$
+    $$\therefore\|x\|_2=0$$
+
+    \textbf{(\ref{it:norma3})}
+
+    Seja $z=\lambda y-x$.
+    
+    (L.I.)
+    
+    Caso $x,y$ linearmente independentes, temos:
+    $$z\neq0\implies\|z\|_2\neq0$$
+    Das propriedades (\ref{it:norma1}) e (\ref{it:norma2}), sabemos:
+    $$0<\|z\|_2\implies0<\|z\|_2^2=\sum_{j=1}^nz_j^2=$$
+    $$=\sum_{j=1}^n(\lambda y_j-x_j)^2=\sum_{j=1}^n\lambda^2 y_j^2-2\lambda y_jx_j+x_j^2=$$
+    \begin{equation}    
+    =\lambda^2\left(\sum_{j=1}^ny_j^2\right)-2\lambda\left(\sum_{j=1}^nx_jy_j\right)+\sum_{j=1}^nx_j^2>0
+    \label{eq:norma3}
+    \end{equation}
+
+    Na desigualdade descrita pela Equação (\ref{eq:norma3}), obtemos um polinômio de grau 2 positivo, tal que o mesmo não possui raiz real. Isso significa que seu discriminante é negativo, e a partir desta informação, temos:
+    $$\Delta=4\left(\sum_{j=1}^nx_jy_j\right)^2-4\left(\sum_{j=1}^nx_j^2\right)\cdot\left(\sum_{j=1}^ny_j^2\right)<0$$
+    $$\implies\left(\sum_{j=1}^nx_jy_j\right)^2<\left(\sum_{j=1}^nx_j\right)^2\cdot\left(\sum_{j=1}^ny_j\right)^2$$
+    $$\implies\left\|\left(\sum_{j=1}^nx_jy_j\right)\right\|_2<\left\|\left(\sum_{j=1}^nx_j\right)\right\|_2\cdot\left\|\left(\sum_{j=1}^ny_j\right)\right\|_2$$
+    \begin{equation}
+    \therefore\left\|\left(\sum_{j=1}^nx_jy_j\right)\right\|_2<\|x\|_2\cdot\|y\|_2
+    \label{eq:norma3LI}
+    \end{equation}
+
+    (L.D.)
+
+    Caso $x,y$ linearmente dependentes, temos, para algum $\lambda$:
+    $$z=0\implies\|z\|_2=0$$
+    Seguindo o raciocínio anterior:
+    $$\implies\lambda^2\left(\sum_{j=1}^ny_j^2\right)-2\lambda\left(\sum_{j=1}^nx_jy_j\right)+\sum_{j=1}^nx_j^2=0$$
+
+    Daqui, podemos extrair uma única raiz real, logo esse polinômio possui discriminante igual a 0. Dessa forma,temos:
+    $$\Delta=4\left(\sum_{j=1}^nx_jy_j\right)^2-4\left(\sum_{j=1}^nx_j^2\right)\cdot\left(\sum_{j=1}^ny_j^2\right)=0$$
+    \begin{equation}
+        \implies\|x\cdot y\|_2=\|x\|_2\cdot\|y\|_2
+        \label{eq:norma3LD}
+    \end{equation}
+    
+    Combinando os dois resultados (\ref{eq:norma3LI}) e (\ref{eq:norma3LD}), finalmente:
+    $$\therefore\|x\cdot y\|_2\leq\|x\|_2\cdot\|y\|_2$$
+
+    \textbf{(\ref{it:norma4})}
+    $$\|x+y\|^2=\sum_{j=1}^n(x_j+y_j)^2=\sum_{j=1}^nx_j^2+2x_jy_j+y_j^2=\sum_{j=1}^nx_j^2+2\sum_{j=1}^nx_jy_j+\sum_{j=1}^ny_j^2$$
+
+    Pela propriedade (\ref{it:norma3}), temos:
+    $$\sum_{j=1}^nx_j^2+2\sum_{j=1}^nx_jy_j+\sum_{j=1}^ny_j^2\leq\sum_{j=1}^nx_j^2+2\|x\|\cdot\|y\|+\sum_{j=1}^ny_j^2=(\|x\|\cdot\|y\|)^2$$
+
+    $$\therefore \|x+y\|\leq\|x\|+\|y\|$$
+\end{dem}
+
+\begin{defi}
+\textbf{(Produto interno)}
+O produto interno de dois elementos $x,y\in\R^n$ é dado por:
+$$\sum_{j=1}^nx_jy_j=\prodint{x}{y}$$
+e satisfaz as seguintes propriedades:
+\begin{enumerate}
+    \item $\prodint{x+y}{z}=\prodint{x}{z}+\prodint{y}{z}$ \label{it:prodint1}
+    \item $\prodint{x}{y}=\prodint{y}{x}$ \label{it:prodint2}
+    \item $\prodint{\alpha x}{y}=\prodint{x}{\alpha y}=\alpha\prodint{x}{y}$ \label{it:prodint3}
+\end{enumerate}
+\end{defi}
+\begin{dem}
+    Mostremos que o produto interno definido cumpre as propriedades listadas.
+    
+    \textbf{(\ref{it:prodint1})}
+
+    $$\prodint{x+y}{z}=\sum_{j=1}^n(x_j+y_j)z_j=\sum_{j=1}^nx_jz_j+y_jz_j=$$
+    $$=\sum_{j=1}^nx_jz_j+\sum_{j=1}^ny_jz_j=\prodint{x}{z}+\prodint{y}{z}$$
+
+    \textbf{(\ref{it:prodint2})}
+
+    $$\prodint{x}{y}=\sum_{j=1}^nx_jy_j=\sum_{j=1}^ny_jx_j=\prodint{y}{x}$$
+
+    \textbf{(\ref{it:prodint3})}
+
+    $$\prodint{\alpha x}{y}=\sum_{j=1}^n(\alpha x_j)y_j=\sum_{j=1}^n\alpha x_jy_j=
+    \left\{\begin{array}{l}
+    \displaystyle\sum_{j=1}^nx_j(\alpha y_j)=\prodint{x}{\alpha y}\\
+    \displaystyle\sum_{j=1}^n\alpha x_jy_j=\alpha\sum_{j=1}^nx_jy_j=\alpha\prodint{x}{y}
+    \end{array}\right.$$
+\end{dem}
+
+\begin{fofobox}{Sobre a representação de elementos em $\R^n$}
+    Apesar da definição anterior na Equação (\ref{eq:xinRn}), um dado elemento $x\in\R^n$ deve ser representado verticalmente, como um vetor:
+    $$x=\begin{pmatrix}
+        x_1\\x_2\\\vdots\\x_n
+    \end{pmatrix}\in\R^{n\times1}$$
+\end{fofobox}
+
+\begin{fofobox}{Sobre matrizes como aplicações lineares}
+    Seja $A$ uma matriz de $m$ linhas e $n$ colunas $A\in\R^{m\times n}$:
+    $$A=\begin{pmatrix}
+        a_{11}&\dots&a_{1n}\\
+        \vdots&\ddots&\vdots\\
+        a_{m1}&\dots&a_{mn}
+    \end{pmatrix}$$
+    
+    Podemos interpretá-la como uma aplicação $A:\R^n\rightarrow\R^m,\quad x\mapsto y$, com $x\in\R^n$ e $y\in\R^m$:
+
+    \centering{
+        \input{tikz/matrizAplic.tikz}
+        \captionof{figure}{Ilustração das dimensões de $A$, $x$ e $y$.}
+    }
+\end{fofobox}
+
+\begin{teo}
+Ainda, podemos definir um conjunto $[x,z]$ como extensão do conceito de intervalo, utilizando combinações convexas. Assim, dada $A$ uma matriz aplicação linear e um conjunto $[x,z]=\{w\in]R^n:w=\lambda x+(1-\lambda)z\}$, temos:
+$$[x,z]\overset{A}{\mapsto}[Ax,Az]$$
+\end{teo}
+\begin{dem}
+    Considere $\nu\in[x,z]$ de forma $\nu=\lambda x+(1-\lambda)z$. Observando o comportamento de $A$, a aplicação linear por definição mapeia $\nu$ em:
+    $$A\nu=A(\lambda x+(1-\lambda)z)=\lambda A(x)+(1-\lambda)A(z)$$
+
+    Daqui, temos $A\nu\in[Ax,Az]$, e, logo:
+    $$A([x,z])=[Ax,Az],$$
+\end{dem}
+
+\begin{defi}
+\textbf{(Sequências)}
+Uma sequência em $\R^n$ pode ser definida como um conjunto da forma:
+$$(x^{(0)},x^{(1)},\dots,x^{(m)})\quad,\quad x^{(k)}\in\R,x^{(k)}=(x_j^{(k)})$$
+
+\begin{figure}[hbt]
+    \centering
+    \input{tikz/seq.tikz}
+    \caption{Representação de uma sequência qualquer $(x^{(k)})$ que converge num ponto $a$.}
+    \label{fig:seq}
+\end{figure}
+
+\end{defi}
+
+\begin{fofobox}{``O que significa dizer que uma sequência converge?''}
+    Uma sequência converge para um limite $a\in\R^n$, ou seja:
+    $$\lim_{k\rightarrow \infty}x^{(k)}=a,$$
+    quando, dado qualquer $\varepsilon>0$, existe um índice $N\in\N$ tal que $\|x^{(k)}-a\|<\varepsilon$ sempre que $k>N$.
+
+    Pensando no conceito de proximidade através de bolas, dizemos que $x^{(k)}$ é convergente ao ponto $a$ quando pertence à bola centrada em $a$ de raio $\varepsilon$, ou, em notação mais formal, $\forall \varepsilon>0$, $\exists N\in\N$ tal que, $\forall k>N$, temos $x^{(k)}\in\bola{a}{\varepsilon}$.
+\end{fofobox}

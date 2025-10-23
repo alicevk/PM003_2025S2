@@ -1,0 +1,17 @@
+\begin{tikzpicture}[thick, >=stealth]
+
+% \draw [lightgray] (-3,-3) grid (3,3);
+
+\draw [<->] (-3,0) -- (3,0) node [below left] {$\mathbb R$};
+
+\filldraw (0,0) circle (2pt) node [below] {$x$};
+
+\filldraw (-1,0) circle (2pt) node [below] {$y$};
+
+\filldraw (1.66,0) circle (2pt) node [below] {$q$};
+
+\draw [thin, dashed] (0,0) circle (2cm) node [above right=1.5cm, black] {$\bola{x}{\varepsilon}$};
+
+\draw [Bar-Bar] (0,-2.5) -- node [midway, below] {$\varepsilon$} (2, -2.5);
+
+\end{tikzpicture}

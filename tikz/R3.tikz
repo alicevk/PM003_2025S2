@@ -1,0 +1,21 @@
+
+\begin{tikzpicture}[thick, >=stealth, scale=1.2]
+
+\tdplotsetmaincoords{70}{110}
+
+\begin{scope}[tdplot_main_coords]
+    \draw [thick,->] (0,0,0) -- (3,0,0) node [anchor=north east] {$\mathbb{R}$};
+    \draw [thick,->] (0,0,0) -- (0,3,0) node [anchor=north west] {$\mathbb{R}$};
+    \draw [thick,->] (0,0,0) -- (0,0,3) node [anchor=south] {$\mathbb{R}$};
+
+    \draw [ultra thick, ->] (0,0,0) -- (2,1.5,1.8) node (x) {\textbullet} node [right] {$x$};
+    
+    \draw [thin, dashed, gray] (x) -- (2,1.5,0) -- (2,0,0) node [above left, black] {$x_1$} -- (2,0,1.8);
+
+    \draw [thin, dashed, gray] (x) -- (0,1.5,1.8) -- (0,1.5,0) node [above right, black] {$x_2$} -- (2,1.5,0);
+    
+    \draw [thin, dashed, gray] (x) -- (2,0,1.8) -- (0,0,1.8) node [above right, black] {$x_3$} -- (0,1.5,1.8);
+    
+\end{scope}
+
+\end{tikzpicture}

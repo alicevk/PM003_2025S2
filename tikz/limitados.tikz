@@ -1,0 +1,50 @@
+\begin{tikzpicture}[thick, >=stealth]
+
+    % R^n box
+    \draw (3.2,-3.2) rectangle (-3.2,3.2) node[above right,font=\large] {$\R^n$};
+
+    % clip everything to R^n
+    \clip (3.2,-3.2) rectangle (-3.2,3.2);
+
+    % A
+    \draw[color=red, fill=red!30, very thick](1.4,1.2) circle (.6) node(A) {$A$};
+
+    % B
+    \begin{scope}[xshift=-.1cm,yshift=-2cm]
+        \coordinate (M) at (-0.2,0.2);
+        \coordinate (N) at (0.4,0.4);
+        \coordinate (O) at (0.4,-0.3);
+        \coordinate (P) at (-0.1,-0.5);
+        \coordinate (Q) at (-0.5,-0.3);
+        \draw[color=blue, fill=blue!30, very thick]
+            (M) to [out=30, in=130]
+            (N) to [out=-50, in=60]
+            (O) to [out=-150, in=30]
+            (P) to [out=-160, in=-10]
+            (Q) to [out=160, in=190] cycle
+            node at (0,-.1) {$B$};
+    \end{scope}
+
+    \begin{scope}[xshift=-1cm,yshift=-1cm]
+        % O
+        \filldraw (0,0) circle (2pt) node [below] at (0,-.1) {$O$};
+    
+        % B[O,Q]
+        \draw (0,0) circle (2cm);
+        \node[below] at (0,2cm) {\scriptsize$\bolaf{O}{Q}$};
+
+        % B[O,M]
+        \draw (0,0) circle (4cm);
+        \node[below] at (0,4cm) {\scriptsize$\bolaf{O}{M}$};
+        
+        % M
+        \draw[|-|, red] (.1,0) -- (3.95,0);
+        \node[above, red] at (3,0) {$M$};
+
+        % Q
+        \draw[|-|, blue] (-.1,0) -- (-1.95,0);
+        \node[above, blue] at (-1,0) {$Q$};
+        
+    \end{scope}
+
+\end{tikzpicture}

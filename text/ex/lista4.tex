@@ -1,0 +1,68 @@
+\newpage
+\topico{Lista 4}
+\label{ap:lista4}
+
+% EXTRA:
+    % (1) Considere f uma função definida do Rn em Rm, através de f(x) = Ax, onde A é matriz m x n. Encontre o Jacobiano de f.
+    % (2) Considere g(x) = || Ax ||, sendo A matriz m x n. Use a regra da cadeia para encontrar o gradiente de g.  
+    % (3) Seja g(x) = || F(x) || com F(x) = h(Ax+b) e h elemento a elemento definida por h(t) = tanh(t). Encontre o gradiente de g.
+    % (4) Repita o exercício anterior, mas considerando h(t) = max(0,t).
+    
+\begin{exercicio}{1 (EXTRA)}
+    Seja $f:\R^n\rightarrow\R^m$ tal que $f(x)=Ax$, com $A$ uma matriz $m\times n$. Encontremos o Jacobiano de $f$.
+
+    Como $f(x)=Ax$, temos $f_i(x)=\sum_{j=1}^nA_{ij}x_j$. Logo:
+    $$\frac{\partial f_i}{\partial x_j}=A_{ij}$$
+
+    Portanto, a matriz Jacobiana de $f$, dada pelas suas derivadas parciais, é a própria matriz $A$:
+    $$\boxed{J_f(x)=A}$$
+\end{exercicio}
+
+
+\begin{exercicio}{2 (EXTRA)}
+    Seja $g(x)=\|Ax\|$, com $A$ uma matriz $m\times n$. Utilizemos a regra da cadeia para encontrar o gradiente $\nabla g$.
+
+    Definimos $u:\R^n\rightarrow\R^m$ com $u(x)=Ax$ e $h:\R^m\rightarrow\R$ com $h(y)=\|y\|$, tal que $g(x)=h\circ u(x)$, ou $h(u(x))$.
+
+    Pela regra da cadeia:
+    $$\nabla g(x)=J_u(x)^T\nabla h(u(x))=A^T\nabla h(u(x))$$
+
+    $$\boxed{\nabla g(x)=\frac{A^TAx}{\|Ax\|}}$$
+\end{exercicio}
+
+
+\begin{exercicio}{3 (EXTRA)}
+    Seja $g(x)=\|F(x)\|$, com $F(x)=h(Ax+b)$ e $h$ elemento a elemento definida por $h(t)=\tanh(t)$. Encontremos o gradiente $\nabla g$.
+
+    Definimos $u(x)=Ax+b$, $v(y)=h(y)$ e $w(z)=\|z\|$, tal que $g(x)=w(v(u(x)))$.
+
+    Pela regra da cadeia:
+    $$\nabla g(x)=J_F(x)^T\nabla w(F(x))$$
+
+    Temos $\nabla w(z)=\frac{z}{\|z\|}$ e $J_F(x)=J_v(u(x))J_u(x)$, onde:
+    \begin{itemize}
+        \item[$\cdot$] $J_u(x)=A$
+        \item[$\cdot$] $J_v(y)=\mathrm{diag}(1-\tanh^2(y_1),\dots,1-\tanh^2(y_m))$
+    \end{itemize}
+
+    Como $F(x)=\tanh(Ax+b)$, obtemos:
+    $$\boxed{\nabla g(x)=\frac{A^T\left[(1-\tanh^2(Ax+b))\odot\tanh(Ax+b)\right]}{\|\tanh(Ax+b)\|}}$$
+    onde $\odot$ denota produto elemento a elemento.
+    
+\end{exercicio}
+
+\begin{exercicio}{4 (EXTRA)}
+    Consideremos agora $h(t)=\max(0,t)$ e repitamos o exercício anterior.
+
+    Pela regra da cadeia:
+    $$\nabla g(x)=J_F(x)^T\frac{F(x)}{\|F(x)\|}$$
+
+    Com $J_F(x)=J_v(u(x))A$, onde $J_v(y)$ é diagonal com:
+    $$[J_v(y)]_{ii}=\begin{cases}1, & y_i>0 \\ 0, & y_i\leq 0\end{cases}$$
+
+    Notemos que $\mathrm{diag}(h'(Ax+b))F(x)=F(x)$, pois $h'(t)\cdot\max(0,t)=\max(0,t)$.
+
+    Portanto:
+    $$\boxed{\nabla g(x)=\frac{A^T\max(0,Ax+b)}{\|\max(0,Ax+b)\|}}$$
+    
+\end{exercicio}

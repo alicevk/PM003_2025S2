@@ -1,0 +1,897 @@
+% The Unicamp Logo
+%
+%       (C) 1994-2011 by
+%          Quintino Augusto Gomes de Souza <quin@ime.unicamp.br>
+%          IMECC -- UNICAMP
+%          CEP 13083--859, Campinas, SP, Brasil
+%
+%
+% File unicamp.mf: Created on December, 1994
+%
+%      contains the METAFONT's description of the UNICAMP's logo
+%
+%
+%
+mode_setup;
+pixels_per_inch:=867.24;
+fillin:=.2;
+displaying:=-1;
+%boolean outlining;
+%outlining := true;
+
+
+def makecorner(expr d,e) =
+      {d}..{e} enddef;
+
+% Characters Dimensions
+ht# := 5.75pt#;
+u# := 1.2pt#;
+r# :=  1pt#;
+x_ht# := 2.75pt#;
+sb# := .4pt#;
+
+font_normal_space 4u#;
+font_normal_shrink 1u#;
+
+define_pixels(ht,u,r,x_ht);
+define_corrected_pixels(sb);
+
+rint = r/2;
+rext = (u+r)/2;
+
+beginchar("3", 5u#+2sb#, ht#, 0); "The Unicamp Logo Digit 3";
+x1 = x9 = sb+u/2;
+y1 = h-y9 = u+rint;
+x2 = x8 = sb+rext;
+y2 = y3 = h-y7 = h-y8 = rext;
+x3 = x4 = x6 = x7 = w-sb-rext;
+x5 = sb+2u; %w/2;
+y5 = y4 + rext = y6 - rext = h/2;
+penpos1(u,0); penpos5(u,90); penpos9(u,0);
+x2' = x8' = sb+u+rint;
+y2' = y3' = h-y7' = h-y8' = u+rint;
+x3' = x4' = x6' = x7' = w-sb-u-rint;
+y4' = y5l - rint; y6' = y5r + rint;
+fill z1l -- quartercircle scaled 2rext rotated 180 shifted z2
+         -- quartercircle scaled 2rext rotated 270 shifted z3
+         -- quartercircle scaled 2rext shifted z4
+         &  quartercircle scaled 2rext rotated 270 shifted z6
+         -- quartercircle scaled 2rext shifted z7
+         -- quartercircle scaled 2rext rotated 90 shifted z8
+         -- z9l -- z9r
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 90 shifted z8'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) shifted z7'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 270 shifted z6'
+         -- z5r -- z5l
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) shifted z4'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 270 shifted z3'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 180 shifted z2'
+         -- z1r -- cycle;
+penlabels(1,2,2',3,3',4,4',5,6,6',7,7',8,8',9);
+endchar;
+
+beginchar("6", 5u#+2sb#, ht#, 0); "The Unicamp Logo Digit 6";
+pickup pencircle scaled .2pt#;
+x1 = w-sb-u/2; y1 = h-u-rint;
+w-x2 = x3 = x4 = w-x5 = w-x6 = sb+rext;
+y2 = y3 = h-rext;
+y4 = y5 = rext;
+y6 = y7r-rext;
+x7 = sb+u; y7 = h/2;
+penpos1(u,0); penpos7(u,90);
+w-x2' = x3' = x4' = w-x5' = w-x6' = sb+u+rint;
+y2' = y3' = h-u-rint;
+y4' = y5' = u+rint;
+y6' = y7l-rint;
+fill z1l -- quartercircle scaled 2rint shifted z2'
+         -- quartercircle scaled 2rint rotated 90 shifted z3'
+         -- z7r
+         -- quartercircle scaled 2rext reflectedabout ((0,0),(1,1)) shifted z6
+         -- quartercircle scaled 2rext reflectedabout ((0,0),(1,1)) rotated 270 shifted z5
+         -- quartercircle scaled 2rext reflectedabout ((0,0),(1,1)) rotated 180 shifted z4
+         -- quartercircle scaled 2rext reflectedabout ((0,0),(1,1)) rotated 90 shifted z3
+         -- quartercircle scaled 2rext reflectedabout ((0,0),(1,1)) shifted z2
+         -- z1r -- cycle;
+
+unfill z7l -- quartercircle scaled 2rint rotated 180 shifted z4'
+           -- quartercircle scaled 2rint rotated 270 shifted z5'
+           -- quartercircle scaled 2rint shifted z6'
+           -- cycle;
+penlabels(1,2,2',3,3',4,4',5,5',6,6',7);
+endchar;
+
+beginchar("8", 5u#+2sb#, ht#, 0); "The Unicamp Logo Digit 8";
+x1 = x2 = x3 = x4 = sb+rext;
+x5 = x6 = x7 = x8 = w-sb-rext;
+y1 = y8 = h-rext;
+y2 = y7 = h/2+rext;
+y3 = y6 = h/2-rext;
+y4 = y5 = rext;
+x1' = x2' = x3' = x4' = sb+u+rint;
+x5' = x6' = x7' = x8' = w-sb-u-rint;
+y1' = y8' = h-u-rint;
+y2' = y7' = h/2+u/2+rint;
+y3' = y6' = h/2-u/2-rint;
+y4' = y5' = u+rint;
+fill    quartercircle scaled 2rext rotated 90 shifted z1
+     -- quartercircle scaled 2rext rotated 180 shifted z2
+     &  quartercircle scaled 2rext rotated 90 shifted z3
+     -- quartercircle scaled 2rext rotated 180 shifted z4
+     -- quartercircle scaled 2rext rotated 270 shifted z5
+     -- quartercircle scaled 2rext shifted z6
+     &  quartercircle scaled 2rext rotated 270 shifted z7
+     -- quartercircle scaled 2rext shifted z8
+     -- cycle;
+unfill    quartercircle scaled 2rint rotated 90 shifted z1'
+       -- quartercircle scaled 2rint rotated 180 shifted z2'
+       -- quartercircle scaled 2rint rotated 270 shifted z7'
+       -- quartercircle scaled 2rint shifted z8'
+       -- cycle;
+unfill    quartercircle scaled 2rint rotated 90 shifted z3'
+       -- quartercircle scaled 2rint rotated 180 shifted z4'
+       -- quartercircle scaled 2rint rotated 270 shifted z5'
+       -- quartercircle scaled 2rint shifted z6'
+       -- cycle;
+penlabels(1,1',2,2',3,3',4,4',5,5',6,6',7,7',8,8');
+endchar;
+
+beginchar("9", 5u#+2sb#, ht#, 0); "The Unicamp Logo Digit 9";
+x1 = sb+u/2; y1 = u+rint;
+x2 = w-x3 = w-x4 = x5 = x6 = sb+rext;
+y2 = y3 = rext;
+y4 = y5 = h-rext;
+y6 = h-y7r+rext;
+x7 = w-sb-u; y7 = h/2;
+penpos1(u,0); penpos7(u,90);
+x2' = w-x3' = w-x4' = x5' = x6' = sb+u+rint;
+y2' = y3' = u+rint;
+y4' = y5' = h-u-rint;
+y6' = h-y7l+rint;
+fill z1l -- quartercircle scaled 2rext rotated 180 shifted z2
+         -- quartercircle scaled 2rext rotated 270 shifted z3
+         -- quartercircle scaled 2rext shifted z4
+         -- quartercircle scaled 2rext rotated 90 shifted z5
+         -- quartercircle scaled 2rext rotated 180 shifted z6
+         -- z7l
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 270 shifted z3'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 180 shifted z2'
+         -- z1r -- cycle;
+unfill z7r -- quartercircle scaled 2rint shifted z4'
+           -- quartercircle scaled 2rint rotated 90 shifted z5'
+           -- quartercircle scaled 2rint rotated 180 shifted z6'
+           -- cycle;
+penlabels(1,2,2',3,3',4,4',5,5',6,6',7);
+endchar;
+
+beginchar("A", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character A";
+z1 = (sb+u/2,0);
+z2 = (w/2,h);
+z3 = (w-sb-u/2,0);
+penpos1(u,0);
+penpos2(sqrt 2 * u,0);
+penpos3(u,0);
+z4 = ((z1l--z2l) shifted (u,0))
+     intersectionpoint
+     ((w/2,0)--(w/2,h));
+z5l = whatever[z2l,z1l]+(u,0);
+z5r = whatever[z2r,z3r]-(u,0);
+y5l = y5r = x_ht/2+u/2;
+y6l = y6r = x_ht/2-u/2;
+z6l = whatever[z2l,z1l]+(u,0);
+z6r = whatever[z2r,z3r]-(u,0);
+fill z1l -- z2l -- z2r -- z3r -- z3l -- z6r -- z6l -- z1r -- cycle;
+unfill z4 -- z5l -- z5r -- cycle;
+penlabels(1,2,3,4,5,6);
+endchar;
+
+beginchar("B", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character B";
+x1 = x2 = w-x5 = w-x6 = w-x9 = w-x10 = sb+u/2;
+x3 = x8 = x12 = sb+u;
+x4 = x7 = x11 = w-sb-u-rint;
+y1 = h-y2 = 0;
+h-y3 = h-y4 = y11 = y12 = u/2;
+h-y5 = y10 = u+rint;
+y7 = y8 = h/2;
+%x6l = x9l = w-sb-u; %x6r = x9r = w-sb;
+%x6 = x9 = w-sb-u;
+%y6l = y7r+rint;
+y6 = y7r+rint;
+%y6r = y7+rint;
+%y9l = y7l-rint;
+y9 = y7l-rint;
+%y9r = y7-rint;
+penpos1(u,0); penpos2(u,0); penpos3(u,90); penpos4(u,90);
+penpos5(u,0); penpos6(u,0); penpos7(u,90); penpos8(u,90);
+penpos9(u,0); penpos10(u,0); penpos11(u,90); penpos12(u,90);
+fill z1l -- z2l
+         -- z4r makecorner(right,down) z5r
+         -- z6r makecorner(down,left) z7
+         &  z7 makecorner(right,down) z9r
+         -- z10r makecorner(down,left) z11l
+         -- z12l -- cycle;
+unfill z8r -- z3l
+           -- z4l makecorner(right,down) z5l
+           -- z6l makecorner(down,left) z7r
+           -- cycle;
+unfill z12r -- z8l
+            -- z7l makecorner(right,down) z9l
+            -- z10l makecorner(down,left) z11r
+            -- cycle;
+%z1 = (sb+u/2,0);
+%z2 = (sb+u/2,h);
+%z3 = (sb+u,x_ht);
+%x4 = x5 = sb+u;
+%y4 = h-u; y5 = u;
+%x6 = x7 = x8 = x9 = w-sb - rext;
+%y6 = h - rext; y7 = y3 + rext;
+%y8 = y3 - rext; y9 = rext;
+%x6' = x7' = x8' = x9' = w-sb-u-rint;
+%y6' = h-u-rint; y7' = y3r + rint;
+%y8' = y3l - rint; y9' = u + rint;
+%penpos1(u,0); penpos2(u,0); penpos3(u,90);
+%fill z1l -- quartercircle scaled 2rext rotated 270 shifted z9
+%         -- quartercircle scaled 2rext shifted z8
+%         &  quartercircle scaled 2rext rotated 270 shifted z7
+%         -- quartercircle scaled 2rext shifted z6
+%         -- z2l -- cycle;
+%unfill z3r -- quartercircle scaled 2rint rotated 270 shifted z7'
+%           -- quartercircle scaled 2rint shifted z6'
+%           -- z4 -- cycle;
+%unfill z5 -- quartercircle scaled 2rint rotated 270 shifted z9'
+%          -- quartercircle scaled 2rint shifted z8'
+%          -- z3l -- cycle;
+penlabels(1,2,3,4,5,6,7,8,9,10,11,12);
+endchar;
+
+beginchar("C", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character C";
+w-x1 = x4 = x5 = w-x8 = sb+u/2;
+h-y1 = h-y4 = y5 = y8 = u+rint;
+w-x2 = x3 = x6 = w-x7 = sb+u+rint;
+h-y2 = h-y3 = y6 = y7 = u/2;
+penpos1(u,0); penpos2(u,90); penpos3(u,90); penpos4(u,0);
+penpos5(u,0); penpos6(u,90); penpos7(u,90); penpos8(u,0);
+fill    z1r makecorner(up,left) z2r
+     -- z3r makecorner(left,down) z4l
+     -- z5l makecorner(down,right) z6l
+     -- z7l makecorner(right,up) z8r
+     -- z8l makecorner(down,left) z7r
+     -- z6r makecorner(left,up) z5r
+     -- z4r makecorner(up,right) z3l
+     -- z2l makecorner(right,down) z1l
+     -- cycle;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+beginchar("D", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character D";
+x1 = x8 = sb;
+x2 = x7 = sb+u;
+y1 = h-y8 = 0;
+y2 = h-y7 = u;
+x3 = x6 = w-sb-u-rint;
+y3 = h-y6 = u/2;
+x4 = x5 = w-sb-u/2;
+y4 = h-y5 = u+rint;
+penpos3(u,90); penpos4(u,0); penpos5(u,0); penpos6(u,90);
+fill z1 -- z3l makecorner(right,up) z4r
+        -- z5r makecorner(up,left) z6r
+        -- z8 -- cycle;
+unfill z2 -- z3r makecorner(right,up) z4l
+          -- z5l makecorner(up,left) z6l
+          -- z7 -- cycle;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+beginchar("E", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character E";
+z1 = (sb+u/2,0);
+z2 = (sb+u/2,h);
+z3 = (w-sb,h-u/2);
+x4 = x6 = sb+u;
+y4 = y3l-(y3l-y5r)/2; y6 = y7r+(y5l-y7r)/2;
+z5 = (w-sb-u/2,x_ht);
+z7 = (w-sb,u/2);
+penpos1(u,0); penpos2(u,0); penpos3(u,90);
+penpos5(u,90); penpos7(u,90);
+penpos4(y3l-y5r,90);
+penpos6(y5l-y7r,90);
+fill z1l -- z2l --z3r -- z3l -- z4r -- z4l -- z5r --z5l
+         -- z6r -- z6l -- z7r -- z7l -- cycle;
+penlabels(1,2,3,4,5,6,7);
+endchar;
+
+beginchar("F", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character F";
+x1 = x2 = sb+u/2;
+y1 = 0; y2 = h;
+z3 = (w-sb,h-u/2);
+z5 = (w-sb-u/2,x_ht);
+x4 = x6 = sb+u;
+y4 = y3l-(y3l-y5r)/2; y6 = y5l;
+penpos1(u,0); penpos2(u,0); penpos3(u,90); penpos5(u,90);
+penpos4(y3l-y5r,90);
+fill z1l -- z2l --z3r -- z3l -- z4r -- z4l -- z5r -- z5l -- z6 -- z1r -- cycle;
+penlabels(1,2,3,4,5,6);
+endchar;
+
+beginchar("G", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character G";
+w-x1 = x4 = x5 = w-x8 = w-x9 = sb+u/2;
+h-y1 = h-y4 = y5 = y8 = u + rint;
+y9 = y10 = x_ht;
+x10 = w/2;
+w-x2 = x3 = x6 = w-x7 = sb+u+rint;
+h-y2 = h-y3 = y6 = y7 = u/2;
+penpos1(u,0); penpos2(u,90); penpos3(u,90); penpos4(u,0);
+penpos5(u,0); penpos6(u,90); penpos7(u,90); penpos8(u,0);
+penpos9(sqrt 2 * u,45); penpos10(u,90);
+fill z1r makecorner(up,left) z2r
+     -- z3r makecorner(left,down) z4l
+     -- z5l makecorner(down,right) z6l
+     -- z7l makecorner(right,up) z8r
+     -- z9r -- z10r -- z10l -- z9l
+     -- z8l makecorner(down,left) z7r
+     -- z6r makecorner(left,up) z5r
+     -- z4r makecorner(up,right) z3l
+     -- z2l makecorner(right,down) z1l
+     -- cycle;
+penlabels(1,2,3,4,5,6,7,8,9,10);
+endchar;
+
+beginchar("H", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character H";
+x1 = x2 = sb+u/2;
+x5 = x6 = w-sb-u/2;
+y1 = y5 = h; y2 = y6 = 0;
+x3 = w-x4 = sb+u;
+y3 = y4 = x_ht;
+penpos1(u,0); penpos2(u,0); penpos5(u,0); penpos6(u,0);
+penpos3(u,90); penpos4(u,90);
+fill z1l -- z2l -- z2r --z3l -- z4l -- z6l -- z6r -- z5r
+         -- z5l -- z4r -- z3r -- z1r -- cycle;
+penlabels(1,2,3,4,5,6);
+endchar;
+
+beginchar("I", u#+2sb#, ht#, 0); "The Unicamp Logo Character I";
+z1 = (w/2,0);
+z2 = (w/2,h);
+penpos1(u,0);
+penpos2(u,0);
+fill z1l -- z1r -- z2r -- z2l -- cycle;
+endchar;
+
+beginchar("J", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character J";
+x1 = w-x4 = w-x5 = sb+u/2;
+y1 = y4 = u+rint; y5 = h;
+x2 = w-x3 = sb+u+rint;
+y2 = y3 = u/2;
+penpos1(u,0); penpos2(u,90); penpos3(u,90); penpos4(u,0); penpos5(u,0);
+fill    z1l makecorner(down,right) z2l
+     -- z3l makecorner(right,up) z4r
+     -- z5r -- z5l
+     -- z4l makecorner(down,left) z3r
+     -- z2r makecorner(left,up) z1r
+     -- cycle;
+penlabels(1,2,3,4,5);
+endchar;
+
+beginchar("K", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character K";
+x1 = x2 = x3 - u/2 = sb+u/2;
+y1 = y5 = h; y2 = y6 = 0;
+x5 = x6 = w-sb;
+y3 = y4 = x_ht;
+x4 = 2u;
+theta = 180-angle (z4-z6);
+z6' = z6 - (u/cosd theta,0);
+x5' = x6'; y5' = h;
+penpos1(u,0); penpos2(u,0);
+z3l = whatever[z2r,z1r];
+z5'-z3l = whatever*(z5-z4);
+z3r = whatever[z2r,z1r];
+z6'-z3r = whatever*(z6-z4);
+fill z1l -- z2l -- z2r -- z3r -- z6' -- z6 -- z4 -- z5
+         -- z5' -- z3l -- z1r -- cycle;
+penlabels(1,2,3,4,5,5',6,6');
+endchar;
+
+beginchar("L", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character L";
+z1 = (sb+u/2,h);
+z2 = (sb+u/2,u/2);
+z3 = (w-sb/2,u/2);
+penpos1(u,0); penpos3(u,90);
+penpos2(sqrt 2 * u, 45);
+fill z1l -- z2l -- z3l -- z3r -- z2r -- z1r -- cycle;
+penlabels(1,2,3);
+endchar;
+
+beginchar("M", 6u#+2sb#, ht#, 0); "The Unicamp Logo Character M";
+z1 = (sb+u/2,0);
+z2 = (sb+u/2,h);
+z3 = (w-sb-u/2, h);
+z4 = (w-sb-u/2, 0);
+z5 = (w/2,u);
+z6 = (w/2,0);
+penpos1(u,0);
+penpos2(u,0);
+penpos3(u,0);
+penpos4(u,0);
+penpos6(u,0);
+z7 = whatever[z4l,z3l]; z7 - z6r = whatever * (z5-z3l);
+z8 = whatever[z1r,z2r]; z8 - z6l = whatever * (z5-z2r);
+fill z1l -- z2l -- z2r -- z5 -- z3l -- z3r
+         -- z4r -- z4l -- z7 -- z6r -- z6l
+         -- z8 -- z1r -- cycle;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+beginchar("N", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character N";
+z1 = (sb+u/2,0);
+z2 = (sb+u/2,h);
+z2' = (sb+sqrt 2 * u, h);
+z3 = (w-sb - u/2,0);
+z3' = (w-sb - sqrt 2 * u, 0);
+z4 = (w-sb-u/2,h);
+penpos1(u,0); penpos2(u,0); penpos3(u,0); penpos4(u,0);
+z5 = (z2'--z3r) intersectionpoint (z3l--z4l);
+z6 = (z3'--z2l) intersectionpoint (z1r--z2r);
+fill z1l -- z2l -- z2r -- z5 -- z4l -- z4r -- z3r -- z3l
+         -- z6 -- z1r -- cycle;
+penlabels(1,2,2',3,3',4,5,6);
+endchar;
+
+beginchar("O", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character O";
+w-x1 = x4 = x5 = w-x8 = sb+u/2;
+h-y1 = h-y4 = y5 = y8 = u+rint;
+w-x2 = x3 = x6 = w-x7 = sb+u+rint;
+h-y2 = h-y3 = y6 = y7 = u/2;
+penpos1(u,0); penpos2(u,90); penpos3(u,90); penpos4(u,0);
+penpos5(u,0); penpos6(u,90); penpos7(u,90); penpos8(u,0);
+fill    z1r makecorner(up,left) z2r
+     -- z3r makecorner(left,down) z4l
+     -- z5l makecorner(down,right) z6l
+     -- z7l makecorner(right,up) z8r
+     -- cycle;
+unfill    z1l makecorner(up,left) z2l
+       -- z3l makecorner(left,down) z4r
+       -- z5r makecorner(down,right) z6r
+       -- z7r makecorner(right,up) z8l
+       -- cycle;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+beginchar("P", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character P";
+x1 = x2 = w-x5 = w-x6 = sb+u/2;
+y1 = h-y2 = 0;
+x3 = x8 = sb+u;
+x4 = x7 = w-sb-u-rint;
+y5 = h-u-rint; y6 = x_ht+u/2+rint;
+y3 = y4 = h-u/2;
+y7 = y8 = x_ht;
+penpos1(u,0); penpos2(u,0); penpos3(u,90); penpos4(u,90);
+penpos5(u,0); penpos6(u,0); penpos7(u,90); penpos8(u,90);
+fill z1l -- z2l
+         -- z4r makecorner(right,down) z5r
+         -- z6r makecorner(down,left) z7l
+         -- z8l -- z1r -- cycle;
+unfill z3l -- z4l makecorner(right,down) z5l
+           -- z6l makecorner(down,left) z7r
+           -- z8r -- cycle;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+beginchar("Q", 5u#+2sb#+.25u#, ht#, u#/4); "The Unicamp Logo Character Q";
+w-x1 = x4 = x5 = w-x8 = sb+u/2;
+h-y1 = h-y4 = y5 = y8 = u+rint;
+w-x2 = x3 = x6 = w-x7 = sb+u+rint;
+h-y2 = h-y3 = y6 = y7 = u/2;
+x9 = w-sb-2u; y9 = 1.5u;
+x10 = w-sb-u/2; y10 = -.25u;
+penpos1(u,0); penpos2(u,90); penpos3(u,90); penpos4(u,0);
+penpos5(u,0); penpos6(u,90); penpos7(u,90); penpos8(u,0);
+penpos9(u,0); penpos10(u,0);
+fill    z1r makecorner(up,left) z2r
+     -- z3r makecorner(left,down) z4l
+     -- z5l makecorner(down,right) z6l
+     -- z7l makecorner(right,up) z8r
+     -- cycle;
+unfill    z1l makecorner(up,left) z2l
+       -- z3l makecorner(left,down) z4r
+       -- z5r makecorner(down,right) z6r
+       -- z7r makecorner(right,up) z8l
+       -- cycle;
+fill z9l -- z10l -- z10r -- z9r -- cycle;
+penlabels(1,2,3,4,5,6,7,8,9,10);
+endchar;
+
+beginchar("R", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character R";
+x1 = x2 = w-x5 = w-x6 = w-x9 = w-x10 = sb+u/2;
+x3 = x8 = sb+u;
+x4 = x7 = w-sb-u-rint;
+y1 = h-y2 = y10 = 0;
+y3 = y4 = h-u/2;
+y5 = h-u-rint;
+y6 = x_ht+u/2+rint;
+y7 = y8 = x_ht;
+y9 = x_ht-u/2-rint;
+penpos1(u,0); penpos2(u,0); penpos3(u,90); penpos4(u,90);
+penpos5(u,0); penpos6(u,0); penpos7(u,90); penpos8(u,90);
+penpos9(u,0); penpos10(u,0);
+fill z1l -- z2l -- z2r
+         -- z4r makecorner(right,down) z5r
+         -- z6r makecorner(down,left) z7
+         &  z7 makecorner(right,down) z9r
+         -- z10r -- z10l
+         -- z9l makecorner(up,left) z7l
+         -- z8l -- z1r
+         -- cycle;
+unfill z3l -- z4l makecorner(right,down) z5l
+           -- z6l makecorner(down,left) z7r
+           -- z8r
+           -- cycle;
+penlabels(1,2,3,4,5,6,7,8,9,10);
+endchar;
+
+beginchar("S", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character S";
+z1 = (w-sb-u/2, h-u-r/2);
+z5 = (w/2, x_ht);
+z9 = (sb+u/2,u+r/2);
+penpos1(u,0); penpos5(u,90);
+penpos9(u,0);
+x2 = x6 = x7 = w - sb - rext;
+x3 = x4 = x8 = sb + rext;
+y2 = y3 = h - rext; y4 = y5l + rext; y6 = y5r - rext; y7 = y8 = rext;
+x2' = x6' = x7' = w - sb - u - rint;
+x3' = x4' = x8' = sb + u + rint;
+y2' = y3' = h - u - rint; y4' = y5r + rint; y6' = y5l - rint; y7' = y8' = u + rint;
+
+fill z1r -- quartercircle scaled 2rext shifted z2
+         -- quartercircle scaled 2rext rotated 90 shifted z3
+         -- quartercircle scaled 2rext rotated 180 shifted z4
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) shifted z6'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 270 shifted z7'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 180 shifted z8'
+         -- z9l
+         -- quartercircle scaled 2rext rotated 180 shifted z8
+         -- quartercircle scaled 2rext rotated 270 shifted z7
+         -- quartercircle scaled 2rext shifted z6
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 180 shifted z4'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 90 shifted z3'
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) shifted z2'
+         -- cycle;
+penlabels(1,2,2',3,3',4,4',5,6,6',7,7',8,8',9);
+endchar;
+
+beginchar("T",5u#+2sb#,ht#,0); "The Unicamp Logo Character T";
+z1 = (w/2,0);
+z2 = (w/2,h-u);
+z3 = (sb,h-u/2);
+z4 = (w-sb,h-u/2);
+penpos1(u,0); penpos2(u,0); penpos3(u,90); penpos4(u,90);
+fill z1l--z2l--z3l--z3r--z4r--z4l--z2r--z1r--cycle;
+penlabels(1,2,3,4);
+endchar;
+
+beginchar("U", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character U";
+z1 = (sb+u/2,ht);
+z4 = (w-sb-u/2,ht);
+penpos1(u,0);
+penpos4(u,0);
+x2 = sb+rext; x3 = w - sb - rext;
+y2 = y3 = rext;
+x2' = sb + u + rint; x3' = w - sb - u - rint;
+y2' = y3' = u + rint;
+
+fill z1l -- quartercircle scaled 2rext rotated 180 shifted z2
+         -- quartercircle scaled 2rext rotated 270 shifted z3
+         -- z4r -- z4l
+         -- quartercircle scaled 2rint reflectedabout((0,0),(1,1)) rotated 270 shifted z3'
+         -- quartercircle scaled 2rint reflectedabout ((0,0),(1,1)) rotated 180 shifted z2'
+         -- z1r --cycle;
+penlabels(1,2,2',3,3',4);
+endchar;
+     
+beginchar("V", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character V";
+theta:=30;
+z1 = (sb+u/2cosd(theta),h);
+z2 = (w/2,0);
+z3 = (w-sb-u/2cosd(theta),h);
+penpos1(u/cosd(theta),0); penpos3(u/cosd(theta),0);
+penpos2(u/cosd(theta),0);
+%z4 = ((z1l--z2l) shifted (z1r-z1l))
+%     intersectionpoint
+%     ((z2r--z3r) shifted (z3l-z3r));
+z4 = whatever [z1r,z2r] = whatever [z2l,z3l];
+fill z1l -- z2l -- z2r -- z3r -- z3l -- z4 -- z1r -- cycle;
+penlabels(1,2,3,4);
+endchar;
+
+beginchar("X", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character X";
+x1 = x4 = w-x2 = w-x5 = sb;
+y1 = y2 = h; y4 = y5 = 0;
+z3 = (w/2,h/2);
+z1' = z1 + (u/cosd(theta),0);
+z2' = z2 - (u/cosd(theta),0);
+z4' = z4 + (u/cosd(theta),0);
+z5' = z5 - (u/cosd(theta),0);
+theta := angle(z2'-z4);
+z3l = (z4--z2') intersectionpoint (z1--z5');
+z3r = (z5--z1') intersectionpoint (z4'--z2);
+z3t = (z4--z2') intersectionpoint (z1'--z5);
+z3b = (z4'--z2) intersectionpoint (z5'--z1);
+z6 = (u/length(z2'-z4)) [z4,z2'] rotated -90;
+fill z1 -- z3l -- z4 -- z4' -- z3b -- z5' -- z5 -- z3r
+         -- z2 -- z2' -- z3t -- z1' -- cycle;
+penlabels(1,1',2,2',3,3t,3b,4,4',5,5');
+endchar;
+
+beginchar("Z", 5u#+2sb#, ht#, 0); "The Unicamp Logo Character Z";
+x1 = x3 = w-x2 = w-x4 = sb;
+y1 = y2 = h-y3 = h-y4 = h-u/2;
+penpos1(u,90); penpos2(u,90); penpos3(u,90); penpos4(u,90);
+%theta := angle(z2r-z3l);
+z2' = z2l - (u/cosd(theta),0); z3' = z3r + (u/cosd(theta),0);
+theta := angle(z2'-z3r);
+fill z1l -- z2' -- z3r -- z3l -- z4l -- z4r -- z3'
+         -- z2l -- z2r -- z1r -- cycle;
+penlabels(1,2,2',3,3',4);
+endchar;
+
+% Logo Dimensions
+%
+rw# := 18pt#;               % distance from the center to the
+                            % point z1
+lw# := 57/60 rw#;	    % distance from the center to the
+			    % leftmost point
+th# := 67/60 rw#;  % distance from the bottommost point (z15)
+                                % to the topmost point (z8), not taking
+                                % red balls into account
+bh# := 37/67 th#;   % distance from the bottommost point to
+                                % the center of the internal circle
+radin# := 1/3 rw#;           % radius of the internal circle
+redrad# := 1/10 rw#;         % radius of the red balls
+
+gap# := 1/21 rw#;            % gap between the parts
+sdbar# := 0;                    % side bar
+
+define_pixels(rw,lw,th,bh,radin,redrad,gap);
+define_corrected_pixels(sdbar);
+
+penrad = .2pt;          % radius of the pen
+gap_fill := 0; %.1 gap;     % correction to the gap in diagonals
+
+numeric tm[][][];               % times of intersections
+path p[], q[];                  % q ->
+                                % p ->
+
+def get_times(suffix $)(expr a,pth,rev) =
+  alpha := angle (rev * a);
+  gap_corr := gap_fill * min( abs(cosd(alpha)), abs(sind(alpha)) );
+  path line[];
+  line1 = (1/2 gap+penrad-gap_corr)*dir(alpha+90)--
+         (2.5rev * a + (1/2 gap+penrad-gap_corr) * dir(alpha+90));
+  line2 = - (1/2 gap+penrad) * dir(alpha+90)--
+         (2.5rev * a - (1/2 gap+penrad)*dir(alpha+90));
+  tm$bl := ypart( line1 intersectiontimes q0);
+  tm$br := ypart( line2 intersectiontimes q0);
+  tm$tl := ypart( line1 intersectiontimes pth);
+  tm$tr := ypart( line2 intersectiontimes pth);
+  %z$bl = point tm$bl of q0; z$br = point tm$br of q0;
+  %show $; show (x$bl-x$br)++(y$bl-y$br);
+ enddef;
+
+
+% The points
+%
+z0 = (0,0);
+
+z1 = (rw,0)
+   - penrad*dir(angle(rw,0));
+
+z3 = (19/20 rw, 24/67 th)
+   - penrad*dir(angle(19/20 rw, 24/67 th));
+
+z4 = (23/30 rw, 46/67 th)
+   - penrad * dir (angle(23/30 rw, 46/67 th));
+
+z6 = (2/5 rw,57/67 th)
+   - penrad * dir( angle (2/5 rw,57/67 th));
+
+z8 = (0,th)
+   - penrad * dir (angle (0,th));
+
+z9 = (-26/57 lw, 60/67 th)
+   - penrad * dir (angle(-26/57 lw, 60/67 th));
+
+z10 = (-45/57 lw,y4)
+    - penrad * dir( angle(-45/57 lw,y4));
+
+z11 = (-56/57 lw,y3)
+    - penrad * dir( angle(-56/57 lw,y3));
+
+z12 = (-55/57 lw,0)
+    - penrad * dir( angle(-55/57 rw,0));
+
+z13 = (x10,-19/67 th)
+    - penrad * dir( angle(x10,-19/67 th));
+
+z14 = (-30/57 rw,-31/67 th)
+    - dir( angle(-30/57 rw,-31/67 th));
+
+z16 = (13/60 rw,y14)
+    - penrad * dir( angle(13/60 rw,y14));
+
+z18 = (1/2 rw, -29/67 th)
+    - penrad * dir( angle (1/2 rw, -29/67 th));
+
+z20 = z16 + (gap+redrad+penrad)*dir angle z16;
+z21 = z1 + (gap+redrad+penrad)*right;
+z22 = z6 + (gap+redrad+penrad)*dir angle z6;
+
+z2i = (13/12 rw,6/67 th);
+z2j = z2i - penrad * dir(angle z2i);
+z2 = z21 + (redrad+gap+penrad) * dir(angle (z2j-z21));
+
+z5i = (11/20 rw, 59/67 th);
+z5j = z5i - penrad * dir(angle z5i);
+z5 = z22 + (redrad+gap+penrad) * dir( angle(z5j-z22) );
+
+z7i = (19/60 rw,64/67 th);
+z7j = z7i - penrad * dir (angle z7i);
+z7 = z22 + (redrad+gap+penrad) * dir( angle(z7j-z22) );
+
+z15i = (2/15 rw,-bh);
+z15j = z15i - penrad * dir(angle z15i);
+z15 = z20 + (redrad+gap+penrad) * dir( angle(z15j-z20) );
+
+z17i = (11/30 rw, -33/67 th);
+z17j = z17i - penrad * dir(angle z17i);
+z17 = z20 + (redrad+gap+penrad) * dir( angle(z17j-z20) );
+
+z19i = (31/30 rw,-5/67 th);
+z19j = z19i - penrad * dir(angle z19i);
+z19 = z21 + (redrad+gap+penrad) * dir( angle(z19j-z21) );
+
+% Contour pathes
+%
+q0 = fullcircle scaled 2(radin+penrad);
+q1 = z19{(z19-z21) rotated -90}..
+    {(z1-z21) rotated -90}z1..{(z2-z21) rotated -90}z2;
+q2 = z2..tension 1.8 and 1..z4..{curl 3}z5;
+q3 = z5{(z5-z22) rotated -90}..{(z6-z22) rotated -90}z6..
+    {(z7-z22) rotated -90}z7;
+%%q4 = z7..{left}z8..tension 1.1 and 1..z11..z12..{right}z15;
+q4 = z7..{left}z8..z9..z10..z11..z12..z13..z14..{right}z15;
+q5 = z15{(z15-z20) rotated -90}..{(z16-z20) rotated -90}z16..
+    {(z17-z20) rotated -90}z17;
+q6 = z17..z18..tension 1.25..z19;
+
+get_times(1,z1,q1,1);
+get_times(3,z13,q2,-1);
+get_times(4,z4,q2,1);
+get_times(6,z6,q3,1);
+get_times(8,z8,q4,1);
+get_times(9,z9,q4,1);
+%get_times(10,z10,q4,1);
+get_times(10,z18,q4,-1);
+get_times(11,z11,q4,1);
+get_times(12,z12,q4,1);
+get_times(13,z13,q4,1);
+get_times(14,z14,q4,1);
+get_times(16,z16,q5,1);
+get_times(18,z18,q6,1);
+
+p1 = subpath (tm1tl,2) of q1 ..
+     subpath (0,tm3tr) of q2 --
+     subpath (tm3br,tm1bl) of q0 -- cycle;
+
+p2 = subpath (tm3tl,tm4tr) of q2 --
+     subpath (tm4br,tm3bl) of q0 -- cycle;
+
+p3 = subpath (tm4tl,3) of q2 ..
+     subpath (0,tm6tr) of q3 --
+     subpath (tm6br,tm4bl) of q0 -- cycle;
+
+p4 = subpath (tm6tl,2) of q3 ..
+     subpath (0,tm8tr) of q4 --
+     subpath (tm8br,tm6bl) of q0 -- cycle;
+
+p5 = subpath (tm8tl,tm9tr) of q4 --
+     subpath (tm9br,tm8bl) of q0 -- cycle;
+
+p6 = subpath (tm9tl,tm10tr) of q4 --
+     subpath (tm10br,tm9bl) of q0 -- cycle;
+
+p7 = subpath (tm10tl,tm11tr) of q4 --
+     subpath (tm11br,tm10bl) of q0 -- cycle;
+
+p8 = subpath (tm11tl,tm12tr) of q4 --
+     subpath (tm12br,tm11bl) of q0 -- cycle;
+
+p9 = subpath (tm12tl,tm13tr) of q4 --
+    subpath (tm13br,tm12bl) of q0 -- cycle;
+
+p10 = subpath (tm13tl,tm14tr) of q4 --
+    subpath (tm14br,tm13bl) of q0 -- cycle;
+
+p11 = subpath (tm14tl,8) of q4 ..
+      subpath (0,tm16tr) of q5 --
+    subpath (tm16br,tm14bl) of q0 -- cycle;
+
+p12 = subpath (tm16tl,2) of q5 ..
+     subpath (0,tm18tr) of q6 --
+     subpath (tm18br,tm16bl) of q0 -- cycle;
+
+p13 = subpath (tm18tl,2) of q6 ..
+      subpath (0,tm1tr) of q1 --
+      subpath (tm1br,tm18bl) of q0 -- cycle;
+
+% The Red Balls
+%
+p20 := fullcircle scaled 2(redrad-penrad) shifted z20;
+p21 := fullcircle scaled 2(redrad-penrad) shifted z21;
+p22 := fullcircle scaled 2(redrad-penrad) shifted z22;
+
+%xcenter := xpart (directionpoint down of p8)-penrad;
+
+larg# := rw# + lw# + gap# + 2redrad# + 2sdbar#;
+alt# := th#;
+prof# := bh#;
+
+beginchar(127,larg#, alt#, prof#);  "The Unicamp Logo";
+pickup pencircle scaled 2penrad;
+filldraw p1 shifted (lw+sdbar,0);
+filldraw p2 shifted (lw+sdbar,0);
+filldraw p3 shifted (lw+sdbar,0);
+filldraw p4 shifted (lw+sdbar,0);
+filldraw p5 shifted (lw+sdbar,0);
+filldraw p6 shifted (lw+sdbar,0);
+filldraw p7 shifted (lw+sdbar,0);
+filldraw p8 shifted (lw+sdbar,0);
+filldraw p9 shifted (lw+sdbar,0);
+filldraw p10 shifted (lw+sdbar,0);
+filldraw p11 shifted (lw+sdbar,0);
+filldraw p12 shifted (lw+sdbar,0);
+filldraw p13 shifted (lw+sdbar,0);
+filldraw p20 shifted (lw+sdbar,0);
+filldraw p21 shifted (lw+sdbar,0);
+filldraw p22 shifted (lw+sdbar,0);
+endchar;
+
+beginchar(128,larg#,alt#,prof#); "Empty Unicamp Logo";
+pickup pencircle scaled 2penrad;
+draw p1 shifted (lw+sdbar,0);
+draw p2 shifted (lw+sdbar,0);
+draw p3 shifted (lw+sdbar,0);
+draw p4 shifted (lw+sdbar,0);
+draw p5 shifted (lw+sdbar,0);
+draw p6 shifted (lw+sdbar,0);
+draw p7 shifted (lw+sdbar,0);
+draw p8 shifted (lw+sdbar,0);
+draw p9 shifted (lw+sdbar,0);
+draw p10 shifted (lw+sdbar,0);
+draw p11 shifted (lw+sdbar,0);
+draw p12 shifted (lw+sdbar,0);
+draw p13 shifted (lw+sdbar,0);
+draw p20 shifted (lw+sdbar,0);
+draw p21 shifted (lw+sdbar,0);
+draw p22 shifted (lw+sdbar,0);
+endchar;
+
+beginchar(129,larg#, alt#, prof#);  "The Unicamp Logo (white balls)";
+pickup pencircle scaled 2penrad;
+filldraw p1 shifted (lw+sdbar,0);
+filldraw p2 shifted (lw+sdbar,0);
+filldraw p3 shifted (lw+sdbar,0);
+filldraw p4 shifted (lw+sdbar,0);
+filldraw p5 shifted (lw+sdbar,0);
+filldraw p6 shifted (lw+sdbar,0);
+filldraw p7 shifted (lw+sdbar,0);
+filldraw p8 shifted (lw+sdbar,0);
+filldraw p9 shifted (lw+sdbar,0);
+filldraw p10 shifted (lw+sdbar,0);
+filldraw p11 shifted (lw+sdbar,0);
+filldraw p12 shifted (lw+sdbar,0);
+filldraw p13 shifted (lw+sdbar,0);
+draw p20 shifted (lw+sdbar,0);
+draw p21 shifted (lw+sdbar,0);
+draw p22 shifted (lw+sdbar,0);
+endchar;
+
+% headerbyte 1: "N", "I", "K", "A";
+end.
+

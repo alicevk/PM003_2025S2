@@ -1,0 +1,132 @@
+\topico{Lista 1}
+\label{ap:lista1}
+
+% SPIVAK: (1-) 1, 2, 3, 4, 5, 10, 11, 13, 15, 18
+% ELON: (1-) 2.9, 2.10, 4.1, 4.2, 10.9, 10.10
+
+\begin{exercicio}{1-1 (SPIVAK)}
+    Dado um vetor $x\in\R^n$, mostremos que:
+    $$\|x\|\leq\sum_{j=1}^n|x_j|,$$
+    ou, elevando ambos os lados positivos da desigualdade, provemos:
+    $$\|x\|^2\leq\left(\sum_{j=1}^n|x_j|\right)^2.$$
+
+    Tome a expansão do lado direito em termos $j$ iguais e distintos:
+    $$\left(\sum_{j=1}^n|x_j|\right)^2=\sum_{j=1}^n|x_j|^2+2\sum_{1\leq i<k\leq n}^n|x_i|\cdot|x_k|\geq\sum_{j=1}^n|x_j|^2= \sum_{j=1}^n(x_j)^2=\|x\|^2$$
+\end{exercicio}
+
+
+\begin{exercicio}{1-2 (SPIVAK)}
+    Considere a desigualdade triangular $\|x+y\|\leq\|x\|+\|y\|,\quad x,y\in\R^n$.
+
+    Descrevamos a norma em função do produto interno $\|x\|=\sqrt{\langle x,x\rangle}$ e consideremos o quadrado de ambos os lados positivos da desigualdade triangular:
+    $$\|x+y\|^2\leq(\|x\|+\|y\|)^2\implies\langle x+y,x+y\rangle\leq\|x\|^2+2\|x\|\cdot\|y\|+\|y\|^2\implies$$
+    $$\implies\langle x,x\rangle+2\langle x,y\rangle+\langle y,y\rangle\leq\langle x,x\rangle+2\|x\|\cdot\|y\|+\langle y,y\rangle$$
+
+    Logo, a igualdade é satisfeita se, e somente se, for verdadeiro que:
+    $$\langle x,y\rangle=\|x\|\cdot\|y\|$$
+
+    Isso ocorre quando $y=\lambda x$ para algum $\lambda\in\R$ tal que $\lambda\geq0$:
+    $$\|x+y\|=\|x+\lambda x\|=(1+\lambda)\|x\|=\|x\|+\lambda\|x\|=\|x\|+\|\lambda x\|=\|x\|+\|y\|$$
+\end{exercicio}
+
+
+\begin{exercicio}{1-3 (SPIVAK)}
+    Sejam $x,y\in\R^n$. Mostremos que $\|x-y\|\leq\|x\|+\|y\|$:
+    $$\|x-y\|=\|x+(-y)\|$$
+    Pela desigualdade triangular, temos:
+    $$\|x+(-y)\|\leq\|x\|+\|(-y)\|=\|x\|+\|y\|$$
+
+    A igualdade é satisfeita, nesse caso, quando $y=\lambda(-x)$ para $\lambda\in\R$ e $\lambda\geq0$:
+    $$\|x-y\|=\|x-\lambda(-x)\|=\|x+\lambda x\|=(1+\lambda)\|x\|=\|x\|+\lambda\|x\|=\|x\|+\|y\|$$
+\end{exercicio}
+
+
+\begin{exercicio}{1-4 (SPIVAK)}
+    Sejam $x,y\in\R^n$. Mostremos que $|\|x\|-\|y\||\leq\|x-y\|$.
+
+    Tome o quadrado da desigualdade, positiva em ambos os lados:
+    $$(|\|x\|-\|y\||)^2\leq\|x-y\|^2$$
+
+    Temos, considerando a definição da norma por produto interno $\|x\|=\sqrt{\langle x,x\rangle}$:
+    $$\|x-y\|^2=\langle x-y,x-y\rangle=\langle x,x\rangle-2\langle x,y\rangle+\langle y,y\rangle$$
+
+    Por Cauchy-Schwarz, temos:
+    $$\langle x,x\rangle-2\langle x,y\rangle+\langle y,y\rangle\leq\langle x,x\rangle-2\|x\|\cdot\|y\|+\langle y,y\rangle=(\|x\|-\|y\|)^2=|\|x\|-\|y\||^2$$
+\end{exercicio}
+
+
+\begin{exercicio}{1-5 (SPIVAK)}
+    Consideremos a distância $d$ definida pela norma:
+    $$d(x,y)=\|x-y\|$$
+
+    Geometricamente, essa distância pode ser facilmente visualizada em $\R,\R^2\text{ e }\R^3$, como consta na Figura \ref{fig:dists}.
+
+    \begin{figure}[hbt]
+    \centering
+    \subfigure[$d(x,y),\,\,x,y\in\R$.]{\input{tikz/distR.tikz}}
+    \hspace{.3cm}
+    \subfigure[$d(x,y),\,\,x,y\in\R^2$.]{\input{tikz/distR2.tikz}}
+    \hspace{.3cm}
+    \subfigure[$d(x,y),\,\,x,y\in\R^3$.]{\input{tikz/distR3.tikz}}
+    \caption{Visualização da distância usual $d(x,y)$ nos espaços $\R$, $\R^2$ e $\R^3$.}
+    \label{fig:dists}
+\end{figure}
+
+\red{terminar!!!}
+    
+\end{exercicio}
+
+
+\begin{exercicio}{1-10 (SPIVAK)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-11 (SPIVAK)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-13 (SPIVAK)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-15 (SPIVAK)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-18 (SPIVAK)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-2.9 (ELON)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-2.10 (ELON)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-4.1 (ELON)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-4.2 (ELON)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-10.9 (ELON)}
+
+\end{exercicio}
+
+
+\begin{exercicio}{1-10.10 (ELON)}
+
+\end{exercicio}

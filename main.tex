@@ -1,0 +1,113 @@
+\documentclass[openany]{imeccalice}
+
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[fontsize=12pt]{scrextend}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{mathtools}
+\usepackage{nicefrac}
+\usepackage{csquotes}
+\usepackage{subfigure}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{calc}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{mdframed}
+\usepackage{xfrac}
+\usepackage{tikz-3dplot}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+\usetikzlibrary{decorations.text}
+
+
+\title{$\quad$ \vspace{6em}\\Notas de Aula:\\PM003 - Análise Geométrica\\de Funções de Várias Variáveis}
+\author{\Large{Eduardo Miqueles}\vspace{5em}\\ \large{\underline{Formulado por:} Alice Kageyama}\\\texttt{a297348@dac.unicamp.br}\vspace{5em}}
+\date{Mestrado Profissional em Matemática\\Aplicada e Computacional\\\vspace{1em}2025/2}
+
+\newtcolorbox{fofobox}[1]{
+  enhanced,
+  colback=black!10,
+  colframe=black,
+  fonttitle=\bfseries,
+  title={{#1}\\},
+  width=\linewidth-2cm,
+  center,
+  attach title to upper,
+  arc=0mm,
+  boxsep=5pt,
+  coltitle=black,
+  boxrule=.5pt,
+  % para o sumário
+  after title={%
+    \addcontentsline{toc}{subsubsection}{#1}% Apenas adiciona o título ao sumário
+  }
+}
+
+\setcounter{tocdepth}{3}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\bola}[2]{\mathbb{B}(#1, #2)}
+\newcommand{\bolaf}[2]{\mathbb{B}[#1, #2]}
+\newcommand{\prodint}[2]{\langle #1, #2 \rangle}
+\newcommand{\lilgrid}[1]{\draw [lightgray] (-#1,-#1) grid (#1,#1);}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{multirow}
+\begin{document}
+\thispagestyle{fancy}
+\maketitle
+\pagestyle{plain}
+\newpage
+\newgeometry{
+  left=2.75cm,
+  right=2.75cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  includehead=false,
+  headheight=0pt,
+  headsep=0pt
+}
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{text/aula1}
+
+\input{text/aula2}
+
+\input{text/aula3}
+
+\input{text/aula4}
+
+\input{text/aula5}
+
+\input{text/aula6}
+
+\input{text/aula7}
+
+\input{text/aula8}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+\appendixChap{Exercícios Resolvidos}
+
+\input{text/ex/lista1}
+
+\input{text/ex/lista2}
+
+\input{text/ex/lista3}
+
+\input{text/ex/lista4}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

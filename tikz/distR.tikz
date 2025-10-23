@@ -1,0 +1,14 @@
+\begin{tikzpicture}[thick, >=stealth]
+
+\draw[<->] (-3,0) -- +(4cm,0);
+
+\coordinate (x) at (-2,0);
+\coordinate (y) at (0,0);
+
+\draw [|-|] ([shift={(0,.5)}]x) -- node [above] {$d(x,y)$} ([shift={(0,.5)}]y);
+
+\filldraw (x) circle (2pt) node [below] {$x$};
+\filldraw (y) circle (2pt) node [below] {$y$};
+
+    
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[thick]
+
+\draw[dashed, domain=1:21, variable=\t, smooth, samples=100]
+    plot ({\t r}: {0.005 *\t *\t});
+
+% a
+\filldraw (0,-0.06) circle (2pt) node [below] {$a$};
+
+% anchor list for x^{(k)}
+\def\anchorlist{
+    "above left", %x0
+    "above right",
+    "right",
+    "below right"
+};
+
+% x^{(k)}
+\foreach \n [count=\i from 0, evaluate=\n as \angle using 2*\n] in {10.5,10,...,6} {
+        \pgfmathsetmacro{\radius}{0.005 * \angle * \angle};
+        \pgfmathtruncatemacro{\numlabel}{21-(2*\n)};
+        \filldraw (\angle r:\radius) circle (2pt);
+
+        \ifnum\i<4
+            \pgfmathsetmacro{\labelanchor}{{\anchorlist}[\i]};
+            \node [\labelanchor] at (\angle r:\radius) {$x^{(\numlabel)}$};
+        \fi
+    };
+
+\node at (-.4,-1.8) {$(\dots)$};
+
+\end{tikzpicture}

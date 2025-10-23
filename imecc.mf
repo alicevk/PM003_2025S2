@@ -1,0 +1,250 @@
+% The IMECC Logo
+%
+%       (C) 2004-2005 by
+%           Quintino Augusto Gomes de Souza
+%           Instituto de Matemática, Estatística e Computação Científica
+%           IMECC -- UNICAMP
+%           CP 6065, CEP 13081--970, Campinas, SP, Brasil
+%
+%
+% File imecc.mf: Created on December, 2004
+%
+%      contains the METAFONT's description of the IMECC's logo
+%
+%
+
+mode_setup;
+pixels_per_inch:=867.24;
+fillin:=.2;
+displaying:=-1;
+
+% Dimensions
+%
+
+iwd# = 3.6538pt#;
+%ewd# = 2iwd# - 1/2sl#;
+ht# = 10pt#;
+sb# = 0.711pt#;
+sl# = 1.322pt#;
+sdbar# = 5/8pt#;
+lht# = 2.38ht#;
+penrad# = .35pt#/mag;          % radius of the pen
+
+c_width# = 2iwd# + 2sdbar#;
+e_width# = 2iwd# - 1/2sl# + 2sdbar#;
+i_width# = iwd# + 2sdbar#;
+m_width# = 2iwd# + 4.5sl# + 2sdbar#;
+
+lwd# = i_width# + m_width# + e_width# + 2c_width# - 2sdbar#;
+
+%lwd# = 7iwd#+ewd#+4.5sl#+8sdbar#;
+
+define_pixels(iwd,ewd,ht,sb,sl,lwd,lht,penrad);
+define_pixels(i_width,m_width,e_width,c_width);
+define_corrected_pixels(sdbar);
+
+bht = 3.5sb;
+
+path c_path;
+
+beginchar("C", c_width#, ht#, 1/2sb#); "The Imecc Logo Character C";
+x1 = x5 = x6 = x8 = sdbar+2iwd;
+y1 = ht-sb; y5 = 1/2sb; y6 = iwd+1/2sb; y8 = ht-iwd-sb;
+x2 = x4 = sdbar+2iwd-3sb;
+y2 = h; y4 = -1/2sb;
+x3 = sdbar-1/2sb; x7 = sdbar+iwd-1/2sb;
+y3 = y7 = h/2;
+c_path = z1 .. z2 .. z3 .. z4 .. z5 -- z6 &
+     z6 .. tension 2 and .8 ..{up}z7 .. tension .8 and 2 .. z8 -- cycle;
+fill c_path;
+penlabels(1,2,3,4,5,6,7,8);
+endchar;
+
+path e_path;
+
+beginchar("E", e_width#, ht#, 0); "The Imecc Logo Character E";
+x1 = x12 = sdbar;
+y1 = 0; y12 = h;
+x2 = x3 = x10 = x11 = w-sdbar;
+y2 = 0; y3 = h - y10 = .75iwd; y11 = h;
+x4 = x5 = x8 = x9 = iwd+sdbar;
+y4 = y3; y5 = y6; y8 = y7; y9 = y10;
+x6 = x7 = x2 - sl/3;
+y6 = h/2 - bht/2; y7 = h/2 + bht/2;
+e_path = z1 -- z2 -- z3 -- z4 -- z5 -- z6 -- z7 -- z8 --
+     z9 -- z10 -- z11 -- z12 -- cycle;
+fill e_path;
+labels(1,2,3,4,5,6,7,8,9,10,11,12);
+endchar;
+
+path i_path;
+
+beginchar("I", i_width#, ht#, 0);  "The Imecc Logo Character I";
+x1 = x4 = w-x2 = w-x3 = sdbar;
+y1 = y2 = h-y3 = h-y4 = 0;
+i_path = z1 -- z2 -- z3 -- z4 -- cycle;
+fill i_path;
+penlabels(1,2,3,4);
+endchar;
+
+path m_path;
+
+beginchar("M", m_width#, ht#, 0); "The Imecc Logo Character M";
+z1 = (sdbar+iwd/2,0);
+penpos1(iwd,0);
+z2 = (sdbar+iwd/2+sl,h);
+penpos2(iwd,0);
+z3 = (w/2,h/2-sl/4);
+x4 = w - x2; y4 = y2;
+penpos4(iwd,0);
+x5l = x1r + sl/2; y5l = y5r = y3;
+x5r = x6l - sl/2;
+z6 = (w,0) - z1;
+penpos6(iwd,0);
+x7l = x5l + sl;
+x7r = x5r - sl;
+y7l = y7r = 0;
+
+m_path = z1l -- z2l -- z2r -- z3 -- z4l -- z4r -- z6r --
+         z6l -- z5r -- z7r -- z7l -- z5l -- z1r -- cycle;
+
+fill m_path;
+
+labels(1,1l,1r,2,2l,2r,3,3l,3r,4,4l,4r,5l,5r,6,6l,6r,7,7l,7r);
+endchar;
+
+
+% From original:
+%
+% holo = quartercircle 9.5mm = 27pt
+% i-dot = square 15mm = 42.68pt
+% i-body = rect 15x45mm = 42.68pt x 128pt
+% arc = quartercircle 62mm = 176.4pt
+% font = futura 103
+
+
+holo_rd = iwd;
+sqwd = 30iwd/19;
+i_gap = 2sqwd/15;
+arc_wd = lwd/40;
+
+path holo_path;
+path arc_path;
+path bigi_path;
+path bigdot_path;
+path line[];
+
+beginchar(127, lwd#+2sdbar#, lht#, 0);  "The Imecc Logo Upper";
+pickup pencircle scaled penrad;
+z0 = (sdbar,0);
+z0' = z0 + (penrad/2,penrad/2);
+z1 = (w-sdbar-sqwd,0);
+z1' = z1 + (0,penrad/2);
+z2 = (w-sdbar,0);
+z3 = (w-sdbar,lht-i_gap-sqwd);
+z4 = (w-sdbar-sqwd,lht-i_gap-sqwd);
+z4' = z4 + (penrad/2,-penrad/2);
+z5 = 1/3 [z4, z1];
+z6 = 2/3 [z4, z1];
+z7 = (w-sdbar-sqwd, lht-sqwd);
+z7' = z7 + (0,penrad/2);
+z8 = (w-sdbar, lht-sqwd);
+z9 = (w-sdbar, lht);
+z10 = (w-sdbar-sqwd, lht);
+z10' = z10 + (penrad/2,-penrad/2);
+
+holo_path = z0 -- quartercircle scaled 2holo_rd shifted (sdbar,0) -- cycle;
+fill holo_path;
+
+arc_path = quartercircle scaled 2lht shifted (sdbar,0) --
+     quartercircle scaled (2lht - 2arc_wd)
+        reflectedabout ((0,0),(1,1)) shifted (sdbar,0) -- cycle;
+fill arc_path;
+
+bigi_path = z1 -- z2 -- z3 -- z4 -- cycle;
+fill bigi_path;
+
+bigdot_path = z7 -- z8 -- z9 -- z10 -- cycle;
+fill bigdot_path;
+
+line1 = z0' -- z1';
+draw line1;
+
+line2 = z0' -- z6;
+draw line2;
+
+line3 = z0' -- z5;
+draw line3;
+
+line4 = z0' -- z4';
+draw line4;
+
+line5 = z0' -- z7';
+draw line5;
+
+line6 = z0' -- z10';
+draw line6;
+
+penlabels(0,1,2,3,4,5,6,7,8,9,10);
+endchar;
+
+beginchar(128, lwd#+2sdbar#, lht#+ht#+2sdbar#, 1/2sb#);  "The Imecc Logo Complete";
+pickup pencircle scaled penrad;
+
+fill holo_path shifted (0,ht+2sdbar);
+
+fill arc_path shifted (0,ht+2sdbar);
+
+fill bigi_path shifted (0,ht+2sdbar);
+
+fill bigdot_path shifted (0,ht+2sdbar);
+
+draw line1 shifted (0,ht+2sdbar);
+draw line2 shifted (0,ht+2sdbar);
+draw line3 shifted (0,ht+2sdbar);
+draw line4 shifted (0,ht+2sdbar);
+draw line5 shifted (0,ht+2sdbar);
+draw line6 shifted (0,ht+2sdbar);
+
+fill i_path;
+fill m_path shifted (i_width,0);
+fill e_path shifted (i_width+m_width, 0);
+fill c_path shifted (i_width+m_width+e_width, 0);
+fill c_path shifted (i_width+m_width+e_width+c_width, 0);
+
+endchar;
+
+beginchar(129, lwd#+2sdbar#, lht#+ht#+2sdbar#, 1/2sb#);  "The Imecc Logo Black Part";
+pickup pencircle scaled penrad;
+
+fill holo_path shifted (0,ht+2sdbar);
+
+fill bigi_path shifted (0,ht+2sdbar);
+
+fill bigdot_path shifted (0,ht+2sdbar);
+
+draw line1 shifted (0,ht+2sdbar);
+draw line2 shifted (0,ht+2sdbar);
+draw line3 shifted (0,ht+2sdbar);
+draw line4 shifted (0,ht+2sdbar);
+draw line5 shifted (0,ht+2sdbar);
+draw line6 shifted (0,ht+2sdbar);
+
+fill i_path;
+fill m_path shifted (i_width,0);
+fill e_path shifted (i_width+m_width, 0);
+
+fill c_path shifted (i_width+m_width+e_width+c_width, 0);
+
+endchar;
+
+beginchar(130, lwd#+2sdbar#, lht#+ht#+2sdbar#, 1/2sb#);  "The Imecc Logo Red Part";
+pickup pencircle scaled penrad;
+
+fill arc_path shifted (0,ht+2sdbar);
+
+fill c_path shifted (i_width+m_width+e_width, 0);
+
+endchar;
+% headerbyte 1: "N", "I", "K", "A";
+end.
